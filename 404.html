@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | St. Stephen’s Episcopal Church</title>
+<style>body{margin:12vh auto;padding:1.5rem;max-width:38rem;font:18px/1.6 Arial,sans-serif}h1,a{color:#076db6}h1{font: bold 2.4rem Georgia,serif}</style></head>
+<body><main><h1>St. Stephen’s Episcopal Church</h1><p>We couldn’t find that page. You can visit our <a href="/st-stephens-erwin/" id="home">homepage</a> or read the <a id="history" href="/st-stephens-erwin/history.pdf">parish history (PDF)</a>.</p></main>
+<script>
+const root=location.pathname.startsWith('/st-stephens-erwin/')?'/st-stephens-erwin/':'/';
+document.getElementById('home').href=root;
+document.getElementById('history').href=root+'history.pdf';
+const path=location.pathname.slice(root.length);
+if(path==='s/History-of-St-Stephens-Erwin.pdf')location.replace(root+'history.pdf'+location.hash);
+if(/^(home|about|worship|ministries|give)\/$/.test(path))location.replace(root+path.slice(0,-1)+'.html'+location.search+location.hash);
+</script></body></html>

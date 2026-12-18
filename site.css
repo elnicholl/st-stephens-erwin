@@ -1,0 +1,32 @@
+.site-skip{position:fixed;left:10px;top:-200px;z-index:9999;padding:14px 22px;background:white;color:#076db6}
+.site-skip:focus{top:8px}
+main .has-section-divider{--divider-height:0px;padding-bottom:0!important}
+[data-shape-mask="circle"]{clip-path:none!important}
+[data-is-mask-applied="true"] .fluid-image-animation-wrapper{container-type:size;position:relative}
+[data-is-mask-applied="true"] .fluid-image-container[data-shape-mask="circle"]{width:min(100cqw,100cqh)!important;height:min(100cqw,100cqh)!important;position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+footer .fluid-image-container .content-fit img{object-fit:contain!important}
+#mast .sm,.networks .sm{line-height:1}
+main .networks{justify-content:flex-start}
+main .networks .sm{background:black}
+footer .networks .sm{background:none;border:2px solid white}
+footer .networks svg path{fill:#076db6}
+#mast button:focus-visible,.photos button:focus-visible{outline:3px solid white;outline-offset:2px}
+.photos{overflow:hidden;min-height:240px}
+.photos a{display:block;position:absolute;inset:0}
+.photos img{object-fit:cover;inset:0}
+.photos button{width:44px;height:52px;line-height:1;top:50%;transform:translateY(-50%);padding:0}
+.photos button:first-child{left:0}
+#contact .names{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#contact .signup{display:flex;gap:8px;align-items:center;margin:0 0 16px}
+#contact .signup input{width:18px;height:18px;margin:0;flex-shrink:0}
+#contact p{font-size:0.94rem;line-height:1.45;margin:.8rem 0}
+#contact input,#contact textarea{font-size:16px}
+#contact a{text-decoration:underline}
+@media(max-width:950px){
+ #mast{box-sizing:border-box;height:84px;padding:0 6vw}
+ #mast .brand img{width:min(64vw,420px)}
+ #mast button{min-width:44px;min-height:44px}
+ #mast nav{box-sizing:border-box;max-height:calc(100dvh - 84px);overflow-y:auto;justify-content:flex-start;font-size:24px}
+ .homepage{--mast-height:84px}
+}
+@media(max-width:480px){#contact .names{display:block}}
