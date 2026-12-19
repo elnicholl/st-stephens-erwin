@@ -1942,14 +1942,14 @@
 <div class="weekly-events">
 <article class="event-card">
 <h3>Sunday Worship</h3>
-<p class="event-time">Sundays at 11 a.m.</p>
+<p class="event-time">Sundays at 11 am</p>
 <p>Worship and Children’s Chapel.</p>
 <p id="next-sunday-date" hidden></p>
 <p id="next-sunday-save" hidden><a class="event-save" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></p>
 </article>
 <article class="event-card">
 <h3>Fun, Faith &amp; Fellowship</h3>
-<p class="event-time">Wednesdays at 6 p.m.</p>
+<p class="event-time">Wednesdays at 6 pm</p>
 <p>A midweek gathering for all ages.</p>
 <p id="next-wednesday-date" hidden></p>
 <p id="next-wednesday-save" hidden><a class="event-save" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></p>
@@ -2005,8 +2005,8 @@
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
   const events = [
-    {title:"Chrismon Ornament Making Class",date:"20261220",time:"after the 11 a.m. service",location:"Upstairs in the Parish House, 201 Denim Drive, Erwin, NC 28339",details:"Bear will teach you how to make Chrismon ornaments. Please sign up in advance on the Parish House bulletin board so Bear can prepare enough kits.",image:"chrismon-ornaments.webp",alt:"Gold and white Chrismon ornaments on the church Christmas tree"},
-    {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 p.m."}
+    {title:"Chrismon Ornament Making Class",date:"20261220",time:"after the 11 am service",location:"Upstairs in the Parish House, 201 Denim Drive, Erwin, NC 28339",details:"Bear will teach you how to make Chrismon ornaments. Please sign up in advance on the Parish House bulletin board so Bear can prepare enough kits.",image:"chrismon-ornaments.webp",alt:"Gold and white Chrismon ornaments on the church Christmas tree"},
+    {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 pm"}
   ];
   const list = document.getElementById("upcoming-events-list");
   for(const event of events.sort((a,b)=>(a.date+(a.start??"")).localeCompare(b.date+(b.start??"")))) {
