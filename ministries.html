@@ -1894,16 +1894,36 @@
 </section>
 <section id="calendar" aria-labelledby="events-heading">
 <style>
-#calendar {scroll-margin-top:6rem;padding:3rem 1.25rem}
-#calendar .events-wrap {max-width:62rem;margin:auto}
+#calendar {
+  --events-blue:#076db6;--events-red:#c52040;--events-ink:#172737;
+  --events-cream:#f4eee7;--events-pale-blue:#ecf5fb;--events-line:#c3d9e9;
+  scroll-margin-top:6rem;padding:clamp(2.75rem,6vw,5rem) clamp(1.25rem,5vw,3rem);
+  background:var(--events-cream);color:var(--events-ink);
+}
+#calendar .events-wrap {max-width:66rem;margin:auto}
+#calendar #events-heading {margin:0 0 1.5rem;color:var(--events-blue)}
 #calendar .weekly-events {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-#calendar .event-card {border:1px solid currentColor;border-radius:.25rem;padding:clamp(1.1rem,3vw,1.75rem)}
-#calendar .event-card :is(h3,h4,p) {margin:0 0 .75rem}
+#calendar .event-card {
+  min-width:0;border:1px solid var(--events-line);border-block-start:4px solid var(--events-blue);
+  background:#fff;border-radius:.25rem;padding:clamp(1.15rem,3vw,1.85rem);
+}
+#calendar .weekly-events .event-card {background:var(--events-pale-blue);display:flex;flex-direction:column}
+#calendar .event-card :is(h3,h4,p) {margin:0 0 .75rem;color:var(--events-ink)}
 #calendar .event-card p:last-child {margin-bottom:0}
-#calendar .event-time {font-weight:600}
-#calendar .event-save {display:inline-flex;align-items:center;min-height:44px;padding:0 .8em;border:1px solid currentColor;border-radius:.2em;text-decoration:underline;text-underline-offset:.18em}
-#calendar .event-save:focus-visible {outline:2px solid currentColor;outline-offset:4px}
-#calendar .upcoming-events {margin-top:2rem}
+#calendar .weekly-events .event-card p:last-child {margin-top:auto;padding-top:.3rem}
+#calendar .event-card .event-time {font-weight:700;color:var(--events-blue)}
+#calendar .event-card .event-save {
+  display:inline-flex;align-items:center;min-height:44px;padding:.25em .9em;box-sizing:border-box;
+  background:var(--events-blue);color:#fff;border:1px solid var(--events-blue);border-radius:.2em;
+  font-weight:600;text-decoration:none;
+}
+#calendar .event-card .event-save:hover {background:#04568f;border-color:#04568f;text-decoration:underline;text-underline-offset:.18em}
+#calendar .event-save:focus-visible {outline:2px solid var(--events-red);outline-offset:4px}
+#calendar .upcoming-events {margin-top:clamp(2rem,5vw,3rem)}
+#calendar .upcoming-events > h3 {margin:0 0 .9rem;color:var(--events-ink)}
+#calendar #upcoming-events-list {display:grid;gap:.85rem}
+#calendar .upcoming-events .event-card {border-color:#dfd2c7;border-block-start-color:var(--events-red)}
+#calendar .upcoming-events .event-card h4 {color:var(--events-red)}
 #calendar [hidden] {display:none!important}
 @media(max-width:650px){#calendar .weekly-events{grid-template-columns:1fr}}
 </style>
