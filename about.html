@@ -1790,6 +1790,9 @@
 .parish-leadership .lead-visiting p {margin:.6rem 0 0}
 .parish-staff-title {padding-top:clamp(2rem,6vw,4rem)}
 .parish-gallery {padding-block:2rem 3rem}
+.parish-gallery .photos {aspect-ratio:16 / 10;height:auto;min-height:0;max-height:560px;background:#f3f1ec}
+.parish-gallery .photos img {object-fit:contain;object-position:center}
+@media(max-width:600px){.parish-gallery .photos {aspect-ratio:4 / 3}.parish-gallery .photos button {width:36px;height:42px}}
 @media(max-width:760px){.parish-leadership .lead-grid {grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="leadership" class="parish-leadership" aria-labelledby="leadership-title">
