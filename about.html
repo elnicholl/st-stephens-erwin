@@ -1786,6 +1786,17 @@
 .parish-leadership .lead-photo {position:relative;overflow:hidden;margin:0;align-self:end;aspect-ratio:1134 / 596;border-radius:3px}
 .parish-leadership .lead-photo img {position:absolute;right:0;bottom:0;width:107.5%;max-width:none;height:auto;display:block}
 @media(min-width:761px){.parish-leadership .lead-photo {margin-bottom:.18em}}
+.parish-leadership .lead-media {min-width:0;display:grid;gap:1.1rem}
+.parish-leadership .lead-warden {display:flex;align-items:center;gap:clamp(.8rem,2vw,1.2rem);padding:.55rem .8rem;background:#e7edf1;border-left:3px solid #477591;border-radius:3px}
+.parish-leadership .lead-warden img {display:block;width:clamp(62px,8vw,80px);height:auto;border-radius:3px;flex:none}
+.parish-leadership .lead-warden h4 {margin:0 0 .15rem;color:#193f5a;font:700 1.16rem/1.2 Inter,Arial,sans-serif}
+.parish-leadership .lead-warden p {margin:.15rem 0;color:#395c72;font-size:.9rem;line-height:1.35}
+.parish-leadership .lead-warden .lead-warden-email {margin-top:.35rem;overflow-wrap:anywhere}
+.parish-leadership .lead-warden-email small {font-size:.74rem}
+.parish-leadership .lead-group {margin:0}
+.parish-leadership .lead-group figcaption {margin-top:.6rem;color:#3f5869;font-size:.82rem;line-height:1.45}
+.parish-leadership .lead-group figcaption p {margin:.18rem 0}
+@media(max-width:760px){.parish-leadership .lead-grid {row-gap:1.5rem}}
 .parish-leadership .lead-visiting {margin-top:clamp(1.75rem,5vw,3.5rem);padding:clamp(1.25rem,4vw,2.1rem);background:#e7edf1;border-top:2px solid #477591}
 .parish-leadership .lead-visiting p {margin:.6rem 0 0}
 .parish-staff {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto;padding:clamp(2.25rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4rem)}
@@ -1821,9 +1832,25 @@
         </ul>
         <p class="lead-treasurer"><strong>Treasurer:</strong> Kathy Tuttle</p>
       </div>
-      <figure class="lead-photo">
-        <img src="st-stephens-vestry.webp" alt="Members of the St. Stephen’s Vestry gathered for a group photo" width="1440" height="810">
-      </figure>
+      <div class="lead-media">
+        <section class="lead-warden" aria-labelledby="senior-warden-name">
+          <img src="kelly-strickland.webp" alt="" width="440" height="550" loading="lazy" decoding="async">
+          <div>
+            <h4 id="senior-warden-name">Kelly Strickland</h4>
+            <p>Senior Warden</p>
+            <p class="lead-warden-email">seniorwarden@example.org <small>(placeholder)</small></p>
+          </div>
+        </section>
+        <figure class="lead-group">
+          <div class="lead-photo">
+            <img src="st-stephens-vestry.webp" alt="Eight members of the St. Stephen’s Vestry, with three in the back row and five in the front row" width="1440" height="810">
+          </div>
+          <figcaption>
+            <p><strong>Back row, left to right:</strong> Person One, Person Two, Person Three.</p>
+            <p><strong>Front row, left to right:</strong> Person Four, Person Five, Person Six, Person Seven, Person Eight.</p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
     <section id="visiting-priests" class="lead-visiting" aria-labelledby="visiting-priests-title">
       <h3 id="visiting-priests-title">Supply Priests</h3>
