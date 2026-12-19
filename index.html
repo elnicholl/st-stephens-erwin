@@ -1600,7 +1600,7 @@
       
         
           
-          padding-top: calc(1vmax / 10); padding-bottom: calc(1vmax / 10);
+          padding-top: clamp(2rem, 4vw, 3.75rem); padding-bottom: clamp(.35rem, 1vw, .8rem);
         
       
     ">
@@ -1614,7 +1614,7 @@
   display: grid;
   position: relative;
   grid-area: 1/1/-1/-1;
-  grid-template-rows: repeat(2,minmax(24px, auto));
+  grid-template-rows: auto;
   grid-template-columns:
     minmax(var(--grid-gutter), 1fr)
     repeat(8, minmax(0, var(--cell-max-width)))
@@ -1638,7 +1638,7 @@
     --row-height-scaling-factor: 0.0215;
     --container-width: min(var(--sqs-site-max-width, 1500px), calc(100vw - var(--sqs-site-gutter, 4vw) * 2 - var(--inset-padding) ));
 
-    grid-template-rows: repeat(4,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto));
+    grid-template-rows: auto;
     grid-template-columns:
       minmax(var(--grid-gutter), 1fr)
       repeat(24, minmax(0, var(--cell-max-width)))
@@ -1648,7 +1648,7 @@
 
 
   .fe-block-f23b0ab0a7c1ea3edadc {
-    grid-area: 1/2/3/10;
+    grid-area: 1/2/2/10;
     z-index: 1;
 
     @media (max-width: 767px) {
@@ -1669,7 +1669,7 @@
 
   @media (min-width: 768px) {
     .fe-block-f23b0ab0a7c1ea3edadc {
-      grid-area: 1/2/5/26;
+      grid-area: 1/2/2/26;
       z-index: 1;
 
       
@@ -1680,16 +1680,16 @@
     }
 
     .fe-block-f23b0ab0a7c1ea3edadc .sqs-block {
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     .fe-block-f23b0ab0a7c1ea3edadc .sqs-block-alignment-wrapper {
-      align-items: center;
+      align-items: flex-start;
     }
   }
 
 </style><div class="fluid-engine fe-696fb218111104582e77cc33"><div class="fe-block fe-block-f23b0ab0a7c1ea3edadc"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-block-type="1337" data-definition-name="website.components.html" data-sqsp-block="text" data-website-component-id="f23b0ab0a7c1ea3edadc" id="block-f23b0ab0a7c1ea3edadc"><div class="sqs-block-content"><div class="sqs-text-block-container">
-<div class="sqs-html-content" data-sqsp-text-block-content=""><h2 style="text-align:center;white-space:pre-wrap;"><span class="sqsrte-text-color--accent"><strong>Connect With Us</strong></span></h2></div>
+<div class="sqs-html-content" data-sqsp-text-block-content=""><h2 data-rte-preserve-empty="true" style="text-align:left;color:#000;white-space:pre-wrap;">Connect With Us</h2></div>
 <style id="container-styles">#block-f23b0ab0a7c1ea3edadc {
     
     --stroke-style: none;--stroke-thickness: 0;
@@ -1710,7 +1710,7 @@
 
   #block-f23b0ab0a7c1ea3edadc .sqs-html-content {
     
-    --tweak-text-block-padding: 3% 3% 3% 3%;
+    --tweak-text-block-padding: 0;
   padding: var(--tweak-text-block-padding);
   
 }
