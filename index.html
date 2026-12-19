@@ -473,14 +473,34 @@
     }
   }
 
+
+/* Keep photo faces clear of the home invitation copy. */
+#block-4f3affb180745a0fdcf5 img {object-position:50% 0%;transform:scale(1.2);transform-origin:18% 0%}
+#block-1fc6fc9bf548bbc4f3f7 h2 {font-size:clamp(1.35rem,2.45vw,2.65rem)}
+#block-1fc6fc9bf548bbc4f3f7 .sqsrte-large {font-size:clamp(.85rem,1.15vw,1.2rem)}
+#block-80516406ec5727446c39 .sqs-html-content {width:fit-content;margin-inline:auto;padding:.45rem .8rem;background:rgba(17,17,17,.79);border-radius:3px}
+#block-80516406ec5727446c39 h2 {font-size:clamp(1.35rem,2.65vw,2.8rem)}
+#block-80516406ec5727446c39 .sqsrte-large {font-size:clamp(.9rem,1.12vw,1.2rem);margin-top:.15rem}
+@media(min-width:768px) {
+  .fe-696faeb023aef06097d73939 .fe-block-80516406ec5727446c39 {grid-area:6/3/9/14}
+  .fe-696faeb023aef06097d73939 .fe-block-f6286cfaff6064abdef9 {grid-area:9/3/11/14}
+  .fe-696faeb023aef06097d73939 .fe-block-1fc6fc9bf548bbc4f3f7 {grid-area:3/14/7/20}
+  .fe-696faeb023aef06097d73939 .fe-block-b51a767863c22095d85f {grid-area:7/14/9/20}
+}
+@media(max-width:767px) {
+  .fe-696faeb023aef06097d73939 .fe-block-80516406ec5727446c39 {grid-area:5/2/8/10}
+  .fe-696faeb023aef06097d73939 .fe-block-f6286cfaff6064abdef9 {grid-area:7/2/10/10}
+  .fe-696faeb023aef06097d73939 .fe-block-1fc6fc9bf548bbc4f3f7 {grid-area:12/2/15/7}
+  .fe-696faeb023aef06097d73939 .fe-block-b51a767863c22095d85f {grid-area:15/2/18/7}
+}
 </style><div class="fluid-engine fe-696faeb023aef06097d73939"><div class="fe-block fe-block-fd653e8179b8fc899c60"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="64.02119907254058" data-block-type="1337" data-definition-name="website.components.imageFluid" data-sqsp-block="image" data-website-component-id="fd653e8179b8fc899c60" id="block-fd653e8179b8fc899c60"><div class="sqs-block-content">
 <div class="fluid-image-component-root image-block-outer-wrapper design-layout-fluid image-position-center combination-animation-site-default individual-animation-site-default }" data-bpo="" data-breakpoints='[{"id":"system_desktop","name":"Desktop"},{"id":"system_mobile","name":"Mobile","maxWidth":"767px"}]' data-component-id="fd653e8179b8fc899c60" data-is-image-stretched="true" data-is-mask-applied="false" data-media-focal-point="0.5,0.5" data-test="image-block-fluid-outer-wrapper">
 <div class="fluid-image-animation-wrapper sqs-image sqs-block-alignment-wrapper" data-animation-role="image">
 <div class="fluid-image-container sqs-image-content js-image-container visitor-mode" data-sqsp-image-block-image-container="">
 <div class="js-content-mode-element-wrapper js-content-mode-element-system_desktop">
 <div class="js-content-mode-element content-fill">
-<img alt="" data-image-component="1.0.1" data-image-dimensions="5209x3982" data-image-focal-point="0.5,0.5" data-licensed-asset-preview="false" data-load="false" data-loader="sqs" data-sqsp-image-block-image="" data-stretch="true" decoding="auto" elementtiming="system-image-block" height="3982" src="photo22.jpg" style="display:block;object-position: var(--image-component-focal-point);object-fit: var(--image-component-object-fit);" width="5209"/>
-<div class="fluidImageOverlay"></div>
+<img alt="" width="1440" height="1106" decoding="async" src="sunday-mornings-palm-sunday.webp" style="display:block;object-position:50% 24%;object-fit:cover;" />
+
 </div>
 </div>
 </div>
@@ -493,10 +513,10 @@
         --image-component-focal-point: 50% 50%;
         
   --image-component-object-fit: cover;
-  --image-component-overlay-opacity: 1;
+  --image-component-overlay-opacity: 0;
   --image-component-overlay-blend-mode: normal;
   
-  --image-component-native-aspect-ratio: 5209/3982;
+  --image-component-native-aspect-ratio: 1440/1106;
   
   
   
