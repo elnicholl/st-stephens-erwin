@@ -1939,8 +1939,13 @@
   const nowKey = today+"T"+t.hour+t.minute+"00";
   const asDate = key => new Date(Date.UTC(+key.slice(0,4),+key.slice(4,6)-1,+key.slice(6,8)));
   const label = key => new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}).format(asDate(key));
-  function setCalendarLink(link,{title,date,start,end,location}) {
-    const params = new URLSearchParams({action:"TEMPLATE",text:title,dates:date+"T"+start+"/"+date+"T"+end,ctz:zone});
+  function setCalendarLink(link,{title,date,start,end,location,details}) {
+    const tomorrow = asDate(date);
+    tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+    const dayAfter = tomorrow.toISOString().slice(0,10).replace(/-/g,"");
+    const dates = start && end ? date+"T"+start+"/"+date+"T"+end : date+"/"+dayAfter;
+    const params = new URLSearchParams({action:"TEMPLATE",text:title,dates,ctz:zone});
+    if(details) params.set("details",details);
     if(location) params.set("location",location);
     link.href = "https://calendar.google.com/calendar/render?"+params;
     link.setAttribute("aria-label","Add "+title+" on "+label(date)+" to Google Calendar");
@@ -1969,21 +1974,31 @@
   wedSave.hidden = false;
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
-  const events = [{title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 p.m."}];
+  const events = [
+    {title:"Chrismon Ornament Class",date:"20261220",time:"after the 11 a.m. service",location:"Upstairs in the Parish House, 201 Denim Drive, Erwin, NC 28339",details:"Bear will teach you how to make Chrismon ornaments. Please sign up in advance on the Parish House bulletin board so Bear can prepare enough kits."},
+    {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 p.m."}
+  ];
   const list = document.getElementById("upcoming-events-list");
-  for(const event of events.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))) {
-    if(event.date+"T"+event.start<=nowKey) continue;
+  for(const event of events.sort((a,b)=>(a.date+(a.start??"")).localeCompare(b.date+(b.start??"")))) {
+    if(event.date<today || (event.start && event.date+"T"+event.start<=nowKey)) continue;
     const card=document.createElement("article");
     card.className="event-card";
     const heading=document.createElement("h4"), date=document.createElement("p"), link=document.createElement("a");
     heading.textContent=event.title;
-    date.textContent=label(event.date)+" at "+event.time;
+    date.textContent=label(event.date)+(event.start ? " at " : ", ")+event.time;
     link.className="event-save";
     link.target="_blank";
     link.rel="noopener noreferrer";
     link.textContent="Add to Google Calendar";
     setCalendarLink(link,event);
-    card.append(heading,date,link);
+    card.append(heading,date);
+    for (const copy of [event.location,event.details]) {
+      if (!copy) continue;
+      const line=document.createElement("p");
+      line.textContent=copy;
+      card.append(line);
+    }
+    card.append(link);
     list.append(card);
   }
   document.getElementById("upcoming-events").hidden=!list.children.length;
