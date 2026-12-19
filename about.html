@@ -1771,8 +1771,8 @@
 </div>
 </section>
 <style>
+.parish-leadership .lead-wrap {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
 .parish-leadership {background:#f7f4ed;color:#173044;padding:clamp(2.5rem,7vw,6rem) 0}
-.parish-leadership .lead-wrap,.parish-staff-title,.parish-gallery {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
 .parish-leadership h2,.parish-leadership h3,.parish-staff-title h2 {color:#193f5a;margin:0;line-height:1.13}
 .parish-leadership h2 {font-size:clamp(2.4rem,5vw,4.1rem)}
 .parish-leadership h3 {font-size:clamp(1.55rem,3vw,2.15rem)}
@@ -1788,7 +1788,7 @@
 @media(min-width:761px){.parish-leadership .lead-photo {margin-bottom:.18em}}
 .parish-leadership .lead-visiting {margin-top:clamp(1.75rem,5vw,3.5rem);padding:clamp(1.25rem,4vw,2.1rem);background:#e7edf1;border-top:2px solid #477591}
 .parish-leadership .lead-visiting p {margin:.6rem 0 0}
-.parish-staff {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto;padding:clamp(2.25rem,6vw,4.5rem) 0 1.75rem}
+.parish-staff {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto;padding:clamp(2.25rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4rem)}
 .parish-staff h2,.parish-staff h3 {color:#193f5a;line-height:1.15;margin:0}
 .parish-staff h2 {font-size:clamp(2rem,4vw,3.1rem)}
 .parish-staff h3 {font-size:clamp(1.4rem,2.5vw,1.9rem);margin-top:1.1rem}
@@ -1798,10 +1798,6 @@
 .parish-staff .staff-role {color:#395c72;margin:.3rem 0 .65rem;font-weight:650}
 .parish-staff .staff-bio {margin:0;line-height:1.55}
 @media(max-width:760px){.parish-staff .staff-grid {grid-template-columns:minmax(0,1fr);gap:1.6rem}.parish-staff .staff-profile+.staff-profile{padding-top:1.6rem;border-top:1px solid #bdcbd2}.parish-staff .staff-profile img {max-width:380px}}
-.parish-gallery {padding-block:2rem 3rem}
-.parish-gallery .photos {aspect-ratio:16 / 10;height:auto;min-height:0;max-height:560px;background:#f3f1ec}
-.parish-gallery .photos img {object-fit:contain;object-position:center}
-@media(max-width:600px){.parish-gallery .photos {aspect-ratio:4 / 3}.parish-gallery .photos button {width:36px;height:42px}}
 @media(max-width:760px){.parish-leadership .lead-grid {grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="leadership" class="parish-leadership" aria-labelledby="leadership-title">
@@ -1858,7 +1854,6 @@
     </article>
   </div>
 </section>
-<div class="parish-gallery" id="palm-sunday-photos"><div class="photos" role="region" aria-label="Palm Sunday photos"><button aria-label="Previous photo" onclick="slide(-1)">‹</button><a href="photo08.jpg"><img alt="Palm Sunday at St. Stephen’s" src="photo08.jpg"/></a><button aria-label="Next photo" onclick="slide(1)">›</button></div><script>const photos=["photo08.jpg", "photo09.jpg", "photo10.jpg", "photo11.jpg", "photo12.jpg", "photo13.jpg", "photo14.jpg", "photo15.jpg", "photo16.jpg", "photo17.jpg"];let pos=0;function slide(n){pos=(pos+n+photos.length)%photos.length;let a=document.querySelector(".photos a");a.href=a.firstElementChild.src=photos[pos];a.firstElementChild.alt="Palm Sunday at St. Stephen’s, photo "+(pos+1)+" of "+photos.length}</script></div>
 </section>
 </article>
 </main><footer class="sections" data-footer-sections="" id="footer-sections">
