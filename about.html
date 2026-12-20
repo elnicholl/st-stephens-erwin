@@ -18,6 +18,8 @@
 <style>
 .parish-leadership .lead-parish-roles{margin-top:clamp(1.6rem,4vw,2.8rem)}
 .parish-leadership .lead-parish-roles .lead-roster{margin-top:1rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.4rem}
+.parish-leadership .lead-parish-roles .lead-role-with-photo{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,6vw,76px);align-items:center;gap:clamp(.55rem,1.4vw,1.15rem)}
+.lead-role-photo{display:block;width:100%;aspect-ratio:1;border-radius:3px;background:#edf0f2 url("parish-role-portraits.webp") var(--portrait-position) center / 300% 100% no-repeat}
 @media(max-width:760px){.parish-leadership .lead-parish-roles .lead-roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.parish-leadership .lead-parish-roles .lead-roster{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -248,11 +250,11 @@
     <section id="parish-roles" class="lead-parish-roles" aria-labelledby="parish-roles-title">
       <h3 id="parish-roles-title">Parish Roles</h3>
       <ul class="lead-roster" aria-label="Parish roles">
-        <li><strong>Kathy Tuttle</strong><small>Treasurer</small></li>
-        <li><strong>Barbara Nicholl</strong><small>Historian</small></li>
+        <li class="lead-role-with-photo"><div><strong>Kathy Tuttle</strong><small>Treasurer</small></div><span class="lead-role-photo" style="--portrait-position:50%" aria-hidden="true"></span></li>
+        <li class="lead-role-with-photo"><div><strong>Barbara Nicholl</strong><small>Historian</small></div><span class="lead-role-photo" style="--portrait-position:0%" aria-hidden="true"></span></li>
         <li><strong>Elizabeth Linker</strong><small>Assistant Historian</small></li>
         <li><strong>Sandra Joseph</strong><small>Altar Guild and Memorials Chairman</small></li>
-        <li><strong>Clea Gallian</strong><small>Communications</small></li>
+        <li class="lead-role-with-photo"><div><strong>Clea Gallian</strong><small>Communications</small></div><span class="lead-role-photo" style="--portrait-position:100%" aria-hidden="true"></span></li>
         <li><strong>Courtney Strickland</strong><small>Parish Admin Volunteer</small></li>
       </ul>
     </section>
