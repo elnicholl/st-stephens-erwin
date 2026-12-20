@@ -30,3 +30,6 @@ footer .networks svg path{fill:#076db6}
  .homepage{--mast-height:84px}
 }
 @media(max-width:480px){#contact .names{display:block}}
+
+#footer-sections [data-section-id="696fb5da19c57d720e600add"],
+#footer-sections [data-section-id="696fb5da19c57d720e600add"] .section-background{background-color:#123651!important}
