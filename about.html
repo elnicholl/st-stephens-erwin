@@ -20,8 +20,8 @@
 .parish-leadership .lead-parish-roles .lead-roster{margin-top:1rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.4rem}
 .parish-leadership .lead-parish-roles .lead-role-with-photo{display:flex;justify-content:flex-start;align-items:center;gap:.75rem}
 .lead-role-with-photo > div{min-width:0}
-.lead-role-with-photo .lead-role-photo{flex:0 0 clamp(56px,6vw,76px)}
-.lead-role-photo.lead-role-photo-single{background:#edf0f2;width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);object-fit:cover}
+.lead-role-with-photo .lead-role-photo{order:-1;flex:0 0 clamp(56px,6vw,76px)}
+.lead-role-photo.lead-role-photo-single{background-color:#edf0f2;background-image:var(--single-portrait);background-size:var(--portrait-zoom,120%) auto;background-position:center var(--portrait-y,6%);background-repeat:no-repeat}
 .lead-role-photo{display:block;width:100%;aspect-ratio:1;border-radius:3px;background:#edf0f2 url("parish-role-portraits.webp") var(--portrait-position) center / 300% 100% no-repeat}
 @media(max-width:760px){.parish-leadership .lead-parish-roles .lead-roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.parish-leadership .lead-parish-roles .lead-roster{grid-template-columns:minmax(0,1fr)}}
@@ -255,10 +255,10 @@
       <ul class="lead-roster" aria-label="Parish roles">
         <li class="lead-role-with-photo"><div><strong>Kathy Tuttle</strong><small>Treasurer</small></div><span class="lead-role-photo" style="--portrait-position:50%" aria-hidden="true"></span></li>
         <li class="lead-role-with-photo"><div><strong>Barbara Nicholl</strong><small>Historian</small></div><span class="lead-role-photo" style="--portrait-position:0%" aria-hidden="true"></span></li>
-        <li class="lead-role-with-photo"><div><strong>Elizabeth Linker</strong><small>Assistant Historian</small></div><img class="lead-role-photo lead-role-photo-single" src="elizabeth-linker.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></li>
-        <li class="lead-role-with-photo"><div><strong>Sandra Joseph</strong><small>Altar Guild and Memorials Chairman</small></div><img class="lead-role-photo lead-role-photo-single" src="sandra-joseph.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></li>
+        <li class="lead-role-with-photo"><div><strong>Elizabeth Linker</strong><small>Assistant Historian</small></div><span class="lead-role-photo lead-role-photo-single" style="--single-portrait:url('elizabeth-linker.webp');--portrait-zoom:119%;--portrait-y:19%" aria-hidden="true"></span></li>
+        <li class="lead-role-with-photo"><div><strong>Sandra Joseph</strong><small>Altar Guild and Memorials Chairman</small></div><span class="lead-role-photo lead-role-photo-single" style="--single-portrait:url('sandra-joseph.webp');--portrait-zoom:122%;--portrait-y:4%" aria-hidden="true"></span></li>
         <li class="lead-role-with-photo"><div><strong>Clea Gallian</strong><small>Communications</small></div><span class="lead-role-photo" style="--portrait-position:100%" aria-hidden="true"></span></li>
-        <li class="lead-role-with-photo"><div><strong>Courtney Strickland</strong><small>Parish Admin Volunteer</small></div><img class="lead-role-photo lead-role-photo-single" src="courtney-strickland.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></li>
+        <li class="lead-role-with-photo"><div><strong>Courtney Strickland</strong><small>Parish Admin Volunteer</small></div><span class="lead-role-photo lead-role-photo-single" style="--single-portrait:url('courtney-strickland.webp');--portrait-zoom:123%;--portrait-y:11%" aria-hidden="true"></span></li>
       </ul>
     </section>
     <section id="visiting-priests" class="lead-visiting" aria-labelledby="visiting-priests-title">
