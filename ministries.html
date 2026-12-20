@@ -2015,7 +2015,8 @@
     {title:"Chrismon Ornament Making Class",date:"20261220",time:"after the 11 am service",location:"Upstairs in the Parish House, 201 Denim Drive, Erwin, NC 28339",details:"Bear will teach us how to make Chrismon ornaments. Please sign up in advance on the Parish House bulletin board so Bear can prepare enough kits.",image:"chrismon-ornaments.webp",alt:"Gold and white Chrismon ornaments on the church Christmas tree"},
     {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 pm"},
     {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2 pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well.","hideCalendar":true},
-    {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5 pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",hideCalendar:true,image:"christmas-eve-sanctuary.svg",imageWidth:825,imageHeight:1100,alt:"A decorated tree and red poinsettias in the St. Stephen’s sanctuary"}
+    {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5 pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",hideCalendar:true,image:"christmas-eve-sanctuary.svg",imageWidth:825,imageHeight:1100,alt:"A decorated tree and red poinsettias in the St. Stephen’s sanctuary"},
+    {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
   const list = document.getElementById("upcoming-events-list");
   for(const event of events.sort((a,b)=>(a.date+(a.start??"")).localeCompare(b.date+(b.start??"")))) {
@@ -2027,7 +2028,7 @@
     if(event.image) copyTarget.className="event-copy";
     const heading=document.createElement("h4"), date=document.createElement("p"), link=document.createElement("a");
     heading.textContent=event.title;
-    date.textContent=label(event.date)+(event.start ? " at " : ", ")+event.time;
+    date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.start ? " at " : ", ")+event.time : "");
     link.className="event-save";
     link.target="_blank";
     link.rel="noopener noreferrer";
