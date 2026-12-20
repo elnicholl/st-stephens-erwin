@@ -259,6 +259,13 @@
     <section id="visiting-priests" class="lead-visiting" aria-labelledby="visiting-priests-title">
       <h3 id="visiting-priests-title">Supply Priests</h3>
       <p>Supply priests serve with us in worship at St. Stephen’s.</p>
+      <article class="supply-priest-profile">
+        <img src="rev-john-gibson.jpg" alt="" width="1152" height="2048" loading="lazy" decoding="async">
+        <div>
+          <h4>Rev. John Gibson</h4>
+          <p>Rev. John Gibson serves as a supply priest at St. Stephen’s, leading Sunday worship when scheduled.</p>
+        </div>
+      </article>
     </section>
   </div>
 </section>
@@ -652,6 +659,9 @@
 @media(max-width:760px){.parish-leadership .lead-grid {row-gap:1.5rem}}
 .parish-leadership .lead-visiting {margin-top:clamp(1.75rem,5vw,3.5rem);padding:clamp(1.25rem,4vw,2.1rem);background:#e7edf1;border-top:2px solid #477591}
 .parish-leadership .lead-visiting p {margin:.6rem 0 0}
+.lead-visiting .supply-priest-profile {display:grid;grid-template-columns:clamp(82px,12vw,124px) minmax(0,1fr);align-items:start;gap:clamp(1rem,3vw,1.95rem);margin-top:1.4rem}
+.lead-visiting .supply-priest-profile img {display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 4%;border-radius:3px}
+.lead-visiting .supply-priest-profile h4 {font-size:clamp(1.25rem,1.8vw,1.55rem);line-height:1.15;color:var(--parish-navy);margin:0}
 .parish-staff {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto;padding:clamp(2.25rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4rem)}
 .parish-staff h2,.parish-staff h3 {color:var(--parish-navy);line-height:1.15;margin:0}
 .parish-staff h3 {font-size:clamp(1.25rem,1.8vw,1.55rem)}
