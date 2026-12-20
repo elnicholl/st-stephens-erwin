@@ -18,7 +18,9 @@
 <style>
 .parish-leadership .lead-parish-roles{margin-top:clamp(1.6rem,4vw,2.8rem)}
 .parish-leadership .lead-parish-roles .lead-roster{margin-top:1rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.4rem}
-.parish-leadership .lead-parish-roles .lead-role-with-photo{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,6vw,76px);align-items:center;gap:clamp(.55rem,1.4vw,1.15rem)}
+.parish-leadership .lead-parish-roles .lead-role-with-photo{display:flex;justify-content:flex-start;align-items:center;gap:.75rem}
+.lead-role-with-photo > div{min-width:0}
+.lead-role-with-photo .lead-role-photo{flex:0 0 clamp(56px,6vw,76px)}
 .lead-role-photo{display:block;width:100%;aspect-ratio:1;border-radius:3px;background:#edf0f2 url("parish-role-portraits.webp") var(--portrait-position) center / 300% 100% no-repeat}
 @media(max-width:760px){.parish-leadership .lead-parish-roles .lead-roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.parish-leadership .lead-parish-roles .lead-roster{grid-template-columns:minmax(0,1fr)}}
