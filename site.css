@@ -51,3 +51,12 @@ footer .networks svg path{fill:#076db6}
 }
 #page .sqs-html-content :is(.sqsrte-text-color--black,.sqsrte-text-color--accent,.sqsrte-text-color--darkAccent){color:var(--parish-navy)}
 #page #contact :is(input,textarea){color:var(--parish-navy)}
+
+/* The header uses the footer’s crest and Georgia lettering, without the address. */
+#mast .brand{display:inline-flex;align-items:center;gap:clamp(.55rem,1vw,.9rem);min-width:0;min-height:54px;color:#fff}
+#mast .mast-crest{display:block;flex:none;height:clamp(34px,3.25vw,48px);width:auto}
+#mast .mast-name{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,1.85vw,29px);font-weight:400;line-height:1.12;-webkit-text-stroke:.3px currentColor}
+@media(max-width:950px){
+  #mast .brand{max-width:calc(88vw - 54px)}
+  #mast .mast-name{font-size:clamp(15px,3vw,23px)}
+}
