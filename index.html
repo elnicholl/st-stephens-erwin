@@ -1681,7 +1681,7 @@
     --row-height-scaling-factor: 0.0215;
     --container-width: min(var(--sqs-site-max-width, 1500px), calc(100vw - var(--sqs-site-gutter, 4vw) * 2 - var(--inset-padding) ));
 
-    grid-template-rows: repeat(17,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto));
+    grid-template-rows: repeat(12,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto));
     grid-template-columns:
       minmax(var(--grid-gutter), 1fr)
       repeat(24, minmax(0, var(--cell-max-width)))
@@ -1917,7 +1917,8 @@
 
   @media (min-width: 768px) {
     .fe-block-76b4096895eaf5ae423a {
-      grid-area: 17/2/18/26;
+      grid-area: 12/2/13/26;
+      padding-top: clamp(1rem,1.5vw,1.5rem);
       z-index: 5;
 
       
