@@ -1949,9 +1949,9 @@
 </article>
 <article class="event-card">
 <h3>Fun, Faith &amp; Fellowship</h3>
-<p class="event-time">Wednesdays at 6 pm</p>
+<p class="event-time">Usually Wednesdays at 6 pm</p>
 <p>A midweek gathering for all ages.</p>
-<p id="next-wednesday-date" hidden></p>
+<p id="next-wednesday-date"><strong>On a holiday break.</strong> January restart date to be announced.</p>
 <p id="next-wednesday-save" hidden><a class="event-save" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></p>
 </article>
 </div>
@@ -1991,17 +1991,20 @@
   setCalendarLink(save.querySelector("a"),{title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
   save.hidden = false;
 
-  const wed = asDate(today);
-  const daysToWed = (3-wed.getUTCDay()+7)%7;
-  wed.setUTCDate(wed.getUTCDate()+(daysToWed===0 && Number(t.hour)>=18 ? 7 : daysToWed));
-  // Advance one occurrence at a time. The first confirmed listing is December 23.
-  const wednesday = [wed.toISOString().slice(0,10).replace(/-/g,""),"20261223"].sort().pop();
-  const wedDate = document.getElementById("next-wednesday-date");
-  const wedSave = document.getElementById("next-wednesday-save");
-  wedDate.textContent = "Next gathering: "+label(wednesday);
-  wedDate.hidden = false;
-  setCalendarLink(wedSave.querySelector("a"),{title:"Fun, Faith and Fellowship Night",date:wednesday,start:"180000",end:"193000",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
-  wedSave.hidden = false;
+  // Set this to the confirmed first Wednesday (YYYYMMDD) to resume calendar links.
+  const wednesdayRestart = null;
+  if(wednesdayRestart) {
+    const wed = asDate(today);
+    const daysToWed = (3-wed.getUTCDay()+7)%7;
+    wed.setUTCDate(wed.getUTCDate()+(daysToWed===0 && Number(t.hour)>=18 ? 7 : daysToWed));
+    const wednesday = [wed.toISOString().slice(0,10).replace(/-/g,""),wednesdayRestart].sort().pop();
+    const wedDate = document.getElementById("next-wednesday-date");
+    const wedSave = document.getElementById("next-wednesday-save");
+    wedDate.textContent = "Next gathering: "+label(wednesday);
+    wedDate.hidden = false;
+    setCalendarLink(wedSave.querySelector("a"),{title:"Fun, Faith and Fellowship Night",date:wednesday,start:"180000",end:"193000",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
+    wedSave.hidden = false;
+  }
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
   const events = [
