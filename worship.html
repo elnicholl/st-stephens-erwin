@@ -11,7 +11,10 @@
 .worship-visit-actions a+a{background:#fff;color:var(--parish-navy)}
 .worship-visit-actions a:hover{text-decoration:underline}.worship-visit-actions a:focus-visible{outline:3px solid #233a55;outline-offset:3px}
 .worship-expect{background:#f3eee8;color:var(--parish-navy);border-top:5px solid #0968aa}
-.worship-expect-wrap{padding-block:clamp(1.65rem,4vw,3.5rem)}
+.worship-expect-wrap{padding-block:clamp(1.65rem,4vw,3.5rem);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,3.5vw,3rem)}
+.worship-expect-photo{margin:0}
+.worship-expect-photo img{display:block;width:100%;height:auto}
+@media(max-width:760px){.worship-expect-wrap{grid-template-columns:minmax(0,1fr)}}
 .worship-expect h2{margin:0 0 1rem;font-size:clamp(1.8rem,3.15vw,2.7rem);color:var(--parish-navy)}
 .worship-expect p{max-width:76ch;margin:0 0 1rem;line-height:1.6}
 @media(max-width:720px){.worship-visit-wrap{grid-template-columns:1fr;width:min(88%,34rem);gap:1.5rem}.worship-visit-intro{grid-row:1}.worship-visit-photo{max-width:25rem;aspect-ratio:1/1}.worship-expect-wrap{width:min(88%,34rem)}}
@@ -230,11 +233,14 @@
 </section>
 <section class="worship-expect" id="what-to-expect" aria-labelledby="what-to-expect-heading">
  <div class="worship-expect-wrap">
+  <div class="worship-expect-copy">
   <h2 id="what-to-expect-heading">What to Expect</h2>
   <p>When you join us on Sunday, you’ll be warmly welcomed into prayerful, joyful service rooted in the traditions of the Episcopal Church. Our worship follows the Book of Common Prayer and includes Scripture readings, prayers, a sermon, Holy Eucharist (Communion), and fellowship each week. Music is a blend of traditional Anglican hymns and unique musical offerings from gifted musicians. </p>
 <p>Many of us come from different church backgrounds - from Free Will Baptist to Catholic to Methodist to never having been a church member before - and yet we have found in St. Stephen’s our spiritual home. Whether you are a lifelong Episcopalian or brand new to this style of worship, we welcome you as sisters and brothers in Christ. </p>
 <p>Every baptized person of any age is invited to receive Communion, or come forward for a blessing, because this is not our table, but it is the Lord’s Table; not our feast, but it is the Lord’s feast, and we are all beloved guests of Jesus. Come as you are; there is a place for you here.</p>
-   </div>
+  </div>
+  <figure class="worship-expect-photo"><img src="sunday-mornings-palm-sunday.webp" alt="A parishioner holds a child and palm fronds at St. Stephen’s" width="1440" height="1106" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 <section class="page-section has-section-divider full-bleed-section layout-engine-section background-width--full-bleed section-height--small content-width--wide horizontal-alignment--center vertical-alignment--middle white" data-animation="none" data-fluid-engine-section="" data-section-id="696fbce6f8b8994cb847739a" data-section-theme="white" data-sqsp-section="fluid-engine" data-test="page-section" id="beliefs">
 <div class="section-border" style="clip-path: url(#section-divider-696fbce6f8b8994cb847739a);">
