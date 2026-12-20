@@ -1,4 +1,4 @@
-.site-skip{position:fixed;left:10px;top:-200px;z-index:9999;padding:14px 22px;background:white;color:#076db6}
+.site-skip{position:fixed;left:10px;top:-200px;z-index:9999;padding:14px 22px;background:white;color:#123651}
 .site-skip:focus{top:8px}
 main .has-section-divider{--divider-height:0px;padding-bottom:0!important}
 [data-shape-mask="circle"]{clip-path:none!important}
@@ -33,3 +33,21 @@ footer .networks svg path{fill:#076db6}
 
 #footer-sections [data-section-id="696fb5da19c57d720e600add"],
 #footer-sections [data-section-id="696fb5da19c57d720e600add"] .section-background{background-color:#123651!important}
+
+/* Match dark and blue text to the masthead without changing reverse type or red accents. */
+:root{--parish-navy:#123651}
+#mast{background-color:var(--parish-navy)}
+#page{color:var(--parish-navy)}
+#page [data-section-theme]:not([data-section-theme="dark"]){
+  --headingExtraLargeColor:var(--parish-navy);
+  --headingLargeColor:var(--parish-navy);
+  --headingMediumColor:var(--parish-navy);
+  --headingSmallColor:var(--parish-navy);
+  --paragraphLargeColor:var(--parish-navy);
+  --paragraphMediumColor:var(--parish-navy);
+  --paragraphSmallColor:var(--parish-navy);
+  --paragraphLinkColor:var(--parish-navy);
+  --headingLinkColor:var(--parish-navy)
+}
+#page .sqs-html-content :is(.sqsrte-text-color--black,.sqsrte-text-color--accent,.sqsrte-text-color--darkAccent){color:var(--parish-navy)}
+#page #contact :is(input,textarea){color:var(--parish-navy)}
