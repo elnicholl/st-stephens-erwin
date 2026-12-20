@@ -12,8 +12,9 @@
 .worship-visit-actions a:hover{text-decoration:underline}.worship-visit-actions a:focus-visible{outline:3px solid #233a55;outline-offset:3px}
 .worship-expect{background:#f3eee8;color:var(--parish-navy);border-top:5px solid #0968aa}
 .worship-expect-wrap{padding-block:clamp(1.65rem,4vw,3.5rem);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,3.5vw,3rem)}
-.worship-expect-photo{margin:0}
-.worship-expect-photo img{display:block;width:100%;height:auto}
+.worship-expect-photo{margin:0;position:relative;overflow:hidden;aspect-ratio:870/785}
+/* Frame the man and child from the original, without altering the image. */
+.worship-expect-photo img{display:block;position:absolute;width:165.517%;max-width:none;height:auto;left:-55.747%;top:-7.006%}
 @media(max-width:760px){.worship-expect-wrap{grid-template-columns:minmax(0,1fr)}}
 .worship-expect h2{margin:0 0 1rem;font-size:clamp(1.8rem,3.15vw,2.7rem);color:var(--parish-navy)}
 .worship-expect p{max-width:76ch;margin:0 0 1rem;line-height:1.6}
