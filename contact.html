@@ -21,6 +21,11 @@
 @media(max-width:950px){#mast .brand .home-brand-mark{width:min(64vw,420px)}}
 </style>
 <style id="contact-preview-style">
+.contact-addresses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;margin:0 0 clamp(1.5rem,3vw,2.5rem)}
+.contact-addresses h3{font-size:1.15em;margin:0 0 .35rem;color:inherit}
+.contact-addresses p{margin:0 0 .3rem}
+.contact-addresses address{font-style:normal}
+@media(max-width:620px){.contact-addresses{grid-template-columns:1fr}}
 #contact .contact-preview-fields{border:0;padding:0;margin:0;min-width:0}
 #contact #contact-preview-note{margin:0 0 .85rem;padding:.65rem .8rem;background:#EDF0F2;border-left:3px solid #0968AA}
 #contact .contact-name-heading{margin:0 0 .45rem}
@@ -42,8 +47,12 @@
 #contact .contact-preview-fields button{min-height:44px;padding:.55rem 1.25rem;color:#fff;background:#0968aa;border:0;font:inherit;font-weight:700}
 </style>
 <div class="contact-form-wrap"><h2 id="contact-heading">Contact</h2>
+<div class="contact-addresses">
+  <div><h3>Church Address:</h3><address>201 Denim Drive<br>Erwin, NC 28339</address></div>
+  <div><h3>Office Address:</h3><p><strong>Please send any mail to our Office Address:</strong></p><address>St. Stephen's Episcopal Church<br>209 Denim Dr, Erwin, NC 28339</address></div>
+</div>
 <div id="contact" role="group" aria-label="Contact form preview" aria-describedby="contact-preview-note">
- <p id="contact-preview-note"><strong>Preview only:</strong> This form is disabled until the parish confirms where messages should go.</p>
+ <p id="contact-preview-note"><strong>Preview only:</strong> Online submissions are not available on this preview yet.</p>
  <fieldset class="contact-preview-fields" disabled>
   <div role="group" aria-label="Name">
    <p class="contact-name-heading">Name</p>
