@@ -576,7 +576,15 @@
   <div class="lead-wrap">
     <h2 id="leadership-title">Our Leadership</h2>
     <div class="lead-grid" id="lay-leadership">
-      <div>
+      <section class="lead-warden" aria-labelledby="senior-warden-name">
+        <img src="kelly-strickland.webp" alt="" width="440" height="550" loading="lazy" decoding="async">
+        <div>
+          <h3 id="senior-warden-name">Kelly Strickland</h3>
+          <p>Senior Warden</p>
+          <p class="lead-warden-email">seniorwarden@example.org <small>(placeholder)</small></p>
+        </div>
+      </section>
+      <div class="lead-vestry-copy">
         <h3>Meet the Vestry</h3>
         <p class="lead-copy">The Vestry is the group of elected parishioners who guide the life and work of St. Stephen’s.</p>
         <ul class="lead-roster" aria-label="Vestry members">
@@ -589,14 +597,6 @@
           <li><strong>Jeanne&nbsp;Healy</strong></li>
           <li><strong>Jessup Overton</strong></li>
         </ul>
-        <section class="lead-warden" aria-labelledby="senior-warden-name">
-          <img src="kelly-strickland.webp" alt="" width="440" height="550" loading="lazy" decoding="async">
-          <div>
-            <h4 id="senior-warden-name">Kelly Strickland</h4>
-            <p>Senior Warden</p>
-            <p class="lead-warden-email">seniorwarden@example.org <small>(placeholder)</small></p>
-          </div>
-        </section>
       </div>
       <div class="lead-media">
         <figure class="lead-group">
@@ -724,9 +724,15 @@
 .parish-leadership .lead-photo img {position:absolute;right:0;bottom:0;width:107.5%;max-width:none;height:auto;display:block}
 @media(min-width:761px){.parish-leadership .lead-photo {margin-bottom:.18em}}
 .parish-leadership .lead-media {min-width:0;display:grid;gap:1.1rem}
-.parish-leadership .lead-warden {display:flex;align-items:center;gap:clamp(.8rem,2vw,1.2rem);margin-top:.9rem;padding:.55rem .8rem;background:#e7edf1;border-left:3px solid #477591;border-radius:3px}
+@media(min-width:761px){
+  .parish-leadership .lead-grid {row-gap:clamp(1.25rem,2.5vw,2rem)}
+  .parish-leadership .lead-warden {grid-area:1 / 1}
+  .parish-leadership .lead-vestry-copy {grid-area:2 / 1}
+  .parish-leadership .lead-media {grid-area:2 / 2}
+}
+.parish-leadership .lead-warden {display:flex;align-items:center;gap:clamp(.8rem,2vw,1.2rem);padding:.55rem .8rem;background:#e7edf1;border-left:3px solid #477591;border-radius:3px}
 .parish-leadership .lead-warden img {display:block;width:clamp(62px,8vw,80px);height:auto;border-radius:3px;flex:none}
-.parish-leadership .lead-warden h4 {margin:0 0 .15rem;color:var(--parish-navy);font:700 1.16rem/1.2 Inter,Arial,sans-serif}
+.parish-leadership .lead-warden #senior-warden-name {margin:0 0 .15rem;color:var(--parish-navy);font:700 1.16rem/1.2 Inter,Arial,sans-serif}
 .parish-leadership .lead-warden p {margin:.15rem 0;color:var(--parish-navy);font-size:.9rem;line-height:1.35}
 .parish-leadership .lead-warden .lead-warden-email {margin-top:.35rem;overflow-wrap:anywhere}
 .parish-leadership .lead-warden-email small {font-size:.74rem}
