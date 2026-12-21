@@ -268,8 +268,9 @@
 </article>
 <article class="event-card">
 <h3>Fun, Faith &amp; Fellowship</h3>
-<p><strong>Let The Children Come</strong></p>
-<p class="event-time">Wednesdays at 6 pm</p>
+<p><strong>Let the Children Come at 6pm</strong></p>
+<p class="event-time">Upstairs Parish Hall</p>
+<p><strong>Let the Children Come</strong> brings children and adults together for a meal, prayer, and time to get to know one another. All ages are welcome.</p>
 <p id="next-wednesday-date"><strong>On a holiday break.</strong> January restart date to be announced.</p>
 <p>Check this page and follow us on <a href="https://www.facebook.com/profile.php?id=100072022710028">Facebook</a> for other parish events as they’re announced.</p>
 </article>
@@ -280,6 +281,7 @@
 <details class="calendar-picker" id="calendar-picker" hidden>
 <summary>Add to Google Calendar</summary>
 <div class="calendar-picker-panel">
+<p id="wednesday-calendar-status" hidden><strong>Wednesday Fellowship:</strong> The January restart date hasn’t been announced yet. You’ll be able to save the next gathering here once it’s confirmed.</p>
 <p>Choose an event to save. Google Calendar opens in a new tab.</p>
 <ul id="calendar-picker-list"></ul>
 </div>
@@ -332,7 +334,7 @@
     const wedDate = document.getElementById("next-wednesday-date");
     wedDate.textContent = "Next gathering: "+label(wednesday);
     wedDate.hidden = false;
-    calendarEvents.push({title:"Fun, Faith & Fellowship",date:wednesday,start:"180000",end:"193000",time:"6 pm",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
+    calendarEvents.push({title:"Let the Children Come at St. Stephen’s",date:wednesday,start:"180000",end:"193000",time:"6pm",location:"Upstairs Parish Hall, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
   }
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
@@ -391,6 +393,10 @@
   }
   picker.hidden=!pickerList.children.length;
   document.getElementById("upcoming-events").hidden=!list.children.length && picker.hidden;
+  if(new URLSearchParams(window.location.search).get("calendar")==="wednesday"){
+    document.getElementById("wednesday-calendar-status").hidden=Boolean(wednesdayRestart);
+    picker.open=!picker.hidden;
+  }
   picker.addEventListener("keydown",event=>{
     if(event.key==="Escape" && picker.open) {
       picker.open=false;
