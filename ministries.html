@@ -48,19 +48,15 @@
 }
 </style>
 <style id="ministries-mobile-photo-width">
+.phone-flow-photo {display:none}
 @media (max-width:767px) {
-  /* Keep both images below the text, on the same eight-column span as the copy. */
   :is(#youth,#outreach) .fluid-engine {grid-template-rows:auto auto;row-gap:1rem}
   :is(#youth,#outreach) .fluid-engine > .fe-block {grid-row:1;grid-column:2 / 10}
   #youth .fluid-engine > .fe-block-428fe471ac10bb7c1123,
   #outreach .fluid-engine > .fe-block-ab214ef5782322df48d5 {grid-row:2;min-width:0}
-  /* Let the intrinsic photo dimensions determine height instead of the old fixed image box. */
-  :is(#block-428fe471ac10bb7c1123,#block-ab214ef5782322df48d5),
-  :is(#block-428fe471ac10bb7c1123,#block-ab214ef5782322df48d5) :is(.sqs-block-content,.fluid-image-component-root,.fluid-image-animation-wrapper,.fluid-image-container,.js-content-mode-element-wrapper,.js-content-mode-element) {display:contents}
-  :is(#youth,#outreach) .sqs-block-image .fluidImageOverlay {display:none}
-  :is(#youth,#outreach) .sqs-block-image img {
-    display:block;position:static;inset:auto;width:100%;height:auto;max-width:100%;max-height:none;
-    margin:0;aspect-ratio:auto;object-fit:contain;transform:none;
+  :is(#block-428fe471ac10bb7c1123,#block-ab214ef5782322df48d5) {display:none}
+  :is(#youth,#outreach) .fe-block > img.phone-flow-photo {
+    display:block;position:static;width:100%;height:auto;max-width:100%;margin:0;
   }
 }
 </style>
@@ -1118,7 +1114,7 @@
 <style class="transform-overrides-vars">
 </style>
 </div>
-</div></div></div><div class="fe-block fe-block-428fe471ac10bb7c1123"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="64.3351116380162" data-block-type="1337" data-definition-name="website.components.imageFluid" data-sqsp-block="image" data-website-component-id="428fe471ac10bb7c1123" id="block-428fe471ac10bb7c1123"><div class="sqs-block-content">
+</div></div></div><div class="fe-block fe-block-428fe471ac10bb7c1123"><img class="phone-flow-photo" alt="Children carrying palms outdoors during the Palm Sunday procession" width="1440" height="1143" loading="lazy" decoding="async" src="youth-and-young-adults.webp" /><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="64.3351116380162" data-block-type="1337" data-definition-name="website.components.imageFluid" data-sqsp-block="image" data-website-component-id="428fe471ac10bb7c1123" id="block-428fe471ac10bb7c1123"><div class="sqs-block-content">
 <div class="fluid-image-component-root image-block-outer-wrapper design-layout-fluid image-position-center combination-animation-site-default individual-animation-site-default }" data-bpo="" data-breakpoints='[{"id":"system_desktop","name":"Desktop"},{"id":"system_mobile","name":"Mobile","maxWidth":"767px"}]' data-component-id="428fe471ac10bb7c1123" data-is-image-stretched="true" data-is-mask-applied="false" data-media-focal-point="0.5324723247232472,0.3520440055006876" data-test="image-block-fluid-outer-wrapper">
 <div class="fluid-image-animation-wrapper sqs-image sqs-block-alignment-wrapper" data-animation-role="image">
 <div class="fluid-image-container sqs-image-content js-image-container visitor-mode" data-sqsp-image-block-image-container="">
@@ -1448,7 +1444,7 @@
 <style class="transform-overrides-vars">
 </style>
 </div>
-</div></div></div><div class="fe-block fe-block-ab214ef5782322df48d5"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="64.3351116380162" data-block-type="1337" data-definition-name="website.components.imageFluid" data-sqsp-block="image" data-website-component-id="ab214ef5782322df48d5" id="block-ab214ef5782322df48d5"><div class="sqs-block-content">
+</div></div></div><div class="fe-block fe-block-ab214ef5782322df48d5"><img class="phone-flow-photo" alt="An adult and child work on a craft together" width="720" height="810" loading="lazy" decoding="async" src="outreach-activity.webp" /><div class="sqs-block website-component-block sqs-block-website-component sqs-block-image image-block" data-aspect-ratio="64.3351116380162" data-block-type="1337" data-definition-name="website.components.imageFluid" data-sqsp-block="image" data-website-component-id="ab214ef5782322df48d5" id="block-ab214ef5782322df48d5"><div class="sqs-block-content">
 <div class="fluid-image-component-root image-block-outer-wrapper design-layout-fluid image-position-center combination-animation-site-default individual-animation-site-default }" data-bpo="" data-breakpoints='[{"id":"system_desktop","name":"Desktop"},{"id":"system_mobile","name":"Mobile","maxWidth":"767px"}]' data-component-id="ab214ef5782322df48d5" data-is-image-stretched="true" data-is-mask-applied="false" data-media-focal-point="0.5,0.5" data-test="image-block-fluid-outer-wrapper">
 <div class="fluid-image-animation-wrapper sqs-image sqs-block-alignment-wrapper" data-animation-role="image">
 <div class="fluid-image-container sqs-image-content js-image-container visitor-mode" data-sqsp-image-block-image-container="">
