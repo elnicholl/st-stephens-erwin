@@ -256,39 +256,46 @@ if (["#what-to-expect", "#what-to-expect-heading"].includes(window.location.hash
 .beliefs-section .beliefs-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.25rem);align-items:start}
 .beliefs-section .beliefs-intro p,.beliefs-section .belief-card p{color:inherit;font-size:inherit;line-height:1.55;margin:0 0 .9rem;white-space:normal!important}
 .beliefs-section .beliefs-intro a{color:inherit}
-.beliefs-section .beliefs-cards{display:grid;gap:.85rem;margin-top:1.65rem}
-.beliefs-section .belief-card{background:#e7edf1;border-left:3px solid #477591;border-radius:3px;padding:clamp(.9rem,2.2vw,1.45rem)}
-.beliefs-section .belief-card h3{margin:0 0 .4rem;color:inherit;font:700 clamp(1.1rem,1.65vw,1.35rem)/1.2 Inter,Arial,sans-serif}
+.beliefs-section .beliefs-intro p:last-child{margin-bottom:0}
+.beliefs-section .beliefs-cards p{font-family:var(--body-font-font-family,Inter,Arial,sans-serif)}
+.beliefs-section .beliefs-foundations{max-width:62rem;margin-block-start:clamp(1.25rem,3vw,2rem);margin-inline:auto}
+.beliefs-section .beliefs-foundations h3{margin:0 0 .7rem;color:inherit;font-family:var(--heading-font-font-family);font-size:clamp(1.45rem,2.3vw,1.95rem);line-height:1.2}
+.beliefs-section .beliefs-cards{display:grid;gap:.55rem}
+.beliefs-section .belief-card{background:#e7edf1;border-left:3px solid #477591;border-radius:3px;padding:.85rem 1.05rem;display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);column-gap:1.3rem;align-items:baseline}
+.beliefs-section .belief-card h4{margin:0;color:inherit;font:700 clamp(1.1rem,1.65vw,1.35rem)/1.2 var(--body-font-font-family,Inter,Arial,sans-serif)}
 .beliefs-section .belief-card p:last-child{margin-bottom:0}
 .beliefs-section .beliefs-photo{margin:0}
 .beliefs-section .beliefs-photo img{display:block;width:100%;height:auto}
-@media(max-width:760px){.beliefs-section .beliefs-layout{grid-template-columns:minmax(0,1fr)}.beliefs-section .beliefs-wrap{width:min(88%,34rem)}}
+@media(max-width:760px){.beliefs-section .belief-card{grid-template-columns:minmax(0,1fr);row-gap:.35rem}.beliefs-section .beliefs-layout{grid-template-columns:minmax(0,1fr)}.beliefs-section .beliefs-wrap{width:min(88%,34rem)}}
 </style>
 <div class="beliefs-wrap">
  <h2 id="beliefs-heading">What We Believe</h2>
  <div class="beliefs-layout">
   <div>
    <div class="beliefs-intro"><p data-rte-preserve-empty="true" style="white-space:pre-wrap;">As Episcopalians, we believe in a loving, life-giving, liberating God: Father, Son, and Holy Spirit. We are a Christian community rooted in Scripture, enlivened by the Spirit, and guided by tradition and reason. We follow the life and teachings of Jesus Christ, whose life, death, and resurrection saved the world. In the words of our Baptismal service, we strive to seek and serve Christ in all persons. St. Stephen’s is a parish within the <a href="https://www.episdionc.org/" target="_blank">Episcopal Diocese of North Carolina</a> and part of the worldwide Anglican Communion.  </p><p data-rte-preserve-empty="true" style="white-space:pre-wrap;">We believe that God loves you – no exceptions.   </p><p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Episcopal Church embraces a legacy of inclusion, aspiring to share and exemplify God’s love for every human being. Laypeople and clergy work together in leadership and governance. </p></div>
-   <div class="beliefs-cards">
+  </div>
+  <figure class="beliefs-photo"><img alt="Acolytes process through the St. Stephen’s sanctuary" width="1000" height="823" loading="lazy" decoding="async" src="serve-with-us-acolytes.webp" style="display:block;object-position:50% 50%;object-fit:contain;" /></figure>
+ </div>
+ <section class="beliefs-foundations" aria-labelledby="foundations-heading">
+  <h3 id="foundations-heading">Foundations of Our Worship</h3>
+  <div class="beliefs-cards">
     <section class="belief-card" aria-labelledby="belief-card-1">
-     <h3 id="belief-card-1">Book of Common Prayer</h3>
+     <h4 id="belief-card-1">Book of Common Prayer</h4>
 <p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Book of Common Prayer is a treasure chest full of devotional and teaching resources for individuals and congregations, but it is also the primary symbol of our unity. We, who are many and diverse, come together in Christ through our worship, our common prayer. </p>
 
     </section>
     <section class="belief-card" aria-labelledby="belief-card-2">
-     <h3 id="belief-card-2">The Bible</h3>
+     <h4 id="belief-card-2">The Bible</h4>
 <p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Bible is our foundation, understood through tradition and reason, containing all things necessary for salvation. Our worship is filled with Scripture from beginning to end. Approximately 70% of the Book of Common Prayer comes directly from the Bible. </p>
 
     </section>
     <section class="belief-card" aria-labelledby="belief-card-3">
-     <h3 id="belief-card-3">The Creeds</h3>
+     <h4 id="belief-card-3">The Creeds</h4>
 <p data-rte-preserve-empty="true" style="white-space:pre-wrap;">In the two foundational statements of faith—the Apostles’ Creed used at baptism, and the Nicene Creed used at communion—we join Christians throughout the ages in affirming our faith in the one God who created us, redeemed us, and sanctifies us. </p>
 
     </section>
-   </div>
   </div>
-  <figure class="beliefs-photo"><img alt="Acolytes process through the St. Stephen’s sanctuary" width="1000" height="823" loading="lazy" decoding="async" src="serve-with-us-acolytes.webp" style="display:block;object-position:50% 50%;object-fit:contain;" /></figure>
- </div>
+ </section>
 </div>
 </section>
 <section class="page-section has-section-divider full-bleed-section layout-engine-section background-width--full-bleed section-height--small content-width--wide horizontal-alignment--center vertical-alignment--middle white" data-animation="none" data-fluid-engine-section="" data-section-id="696fc3d2a4e28b05874292be" data-section-theme="white" data-sqsp-section="fluid-engine" data-test="page-section" id="liturgy">
