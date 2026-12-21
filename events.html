@@ -260,6 +260,11 @@
 #calendar .event-card--christmas-eve .event-copy {align-self:center}
 #calendar .event-card--christmas-eve .event-image {aspect-ratio:960/720;min-height:0;background:#2d2520}
 #calendar .event-card--christmas-eve .event-image img {transform:none;object-fit:cover;object-position:center}
+#calendar .event-card--bake-and-pray .event-copy {align-self:center}
+#calendar .event-card--bake-and-pray .event-image {display:grid;place-items:center;padding:1rem;background:#f3ece0;aspect-ratio:auto}
+#calendar .event-card--bake-and-pray .event-image img {position:static;width:auto;height:auto;max-width:100%;max-height:19rem;object-fit:contain;transform:none}
+#calendar .event-book-link {color:var(--parish-navy);font-style:italic;font-weight:600;text-decoration:none}
+#calendar .event-book-link:hover,#calendar .event-book-link:focus-visible {color:var(--events-red)}
 #calendar [hidden] {display:none!important}
 @media(max-width:650px){#calendar .weekly-events{grid-template-columns:1fr}}
 </style>
@@ -306,7 +311,7 @@
   const asDate = key => new Date(Date.UTC(+key.slice(0,4),+key.slice(4,6)-1,+key.slice(6,8)));
   const label = key => new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}).format(asDate(key));
   const calendarEvents = [];
-  function setCalendarLink(link,{title,date,start,end,location,details}) {
+  function setCalendarLink(link,{title,date,start,end,location,details,book,signUp}) {
     const tomorrow = asDate(date);
     tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
     const dayAfter = tomorrow.toISOString().slice(0,10).replace(/-/g,"");
@@ -315,7 +320,7 @@
     const dates = date+"T"+start+"/"+endDate+"T"+(end || nextHour);
     const params = new URLSearchParams({action:"TEMPLATE",text:title,dates,ctz:zone});
     const note = end ? "" : "End time not announced. The one-hour calendar slot is an estimate you can edit.";
-    const description = [details,note].filter(Boolean).join("\n\n");
+    const description = [details,book ? book.before+book.title+book.after+"\n"+book.url : "",signUp,note].filter(Boolean).join("\n\n");
     if(description) params.set("details",description);
     if(location) params.set("location",location);
     link.href = "https://calendar.google.com/calendar/render?"+params;
@@ -348,6 +353,7 @@
     {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2pm"},
     {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
     {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
+    {"title":"Bake and Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":", ","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","image":"bake-and-pray-book-cover.png","imageWidth":858,"imageHeight":1102,"alt":"Cover of Bake & Pray by Kendall Vanderslice","cardStyle":"event-card--bake-and-pray"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
   const list = document.getElementById("upcoming-events-list");
@@ -356,17 +362,34 @@
     const card=document.createElement("article");
     card.className="event-card "+(event.image?"event-card--photo":"event-card--text");
     if(event.image==="christmas-eve-candlelit-sanctuary.svg") card.classList.add("event-card--christmas-eve");
+    if(event.cardStyle) card.classList.add(event.cardStyle);
     const copyTarget=event.image?document.createElement("div"):card;
     if(event.image) copyTarget.className="event-copy";
     const heading=document.createElement("h4"), date=document.createElement("p");
     heading.textContent=event.title;
-    date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.start ? " at " : ", ")+event.time : "");
+    date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.timeSeparator ?? (event.start ? " at " : ", "))+event.time : "");
     if(event.start && !event.hideCalendar) calendarEvents.push(event);
     copyTarget.append(heading,date);
     for (const copy of [event.location,event.details]) {
       if (!copy) continue;
       const line=document.createElement("p");
       line.textContent=copy;
+      copyTarget.append(line);
+    }
+    if(event.book) {
+      const line=document.createElement("p"), link=document.createElement("a");
+      link.className="event-book-link";
+      link.href=event.book.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent=event.book.title;
+      line.append(event.book.before,link,event.book.after);
+      copyTarget.append(line);
+    }
+    if(event.signUp) {
+      const line=document.createElement("p"), strong=document.createElement("strong");
+      strong.textContent=event.signUp;
+      line.append(strong);
       copyTarget.append(line);
     }
     if(event.image) {
@@ -391,7 +414,7 @@
     link.target="_blank";
     link.rel="noopener noreferrer";
     link.textContent=event.title;
-    when.textContent=label(event.date)+(event.time ? " at "+event.time : "");
+    when.textContent=label(event.date)+(event.time ? (event.timeSeparator ?? " at ")+event.time : "");
     link.append(when);
     setCalendarLink(link,event);
     item.append(link);
