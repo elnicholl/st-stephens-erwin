@@ -22,7 +22,10 @@
 </style>
 <style id="contact-preview-style">
 .contact-addresses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;margin:0 0 clamp(1.5rem,3vw,2.5rem)}
-.contact-addresses h3{font-size:1.15em;margin:0 0 .35rem;color:inherit}
+.contact-page-title{background:#edf0f2;text-align:center;padding:clamp(.85rem,1.4vw,1.3rem) 5vw}
+.contact-page-title h1{color:var(--parish-navy);font-size:clamp(2.35rem,4.3vw,3.7rem);line-height:1.05;margin:0}
+.contact-addresses .contact-address-card{min-width:0;padding:clamp(.85rem,1.6vw,1.3rem);background:#EDF0F2;border-left:3px solid #0968AA}
+.contact-addresses h2{font-size:1.15em;margin:0 0 .35rem;color:inherit}
 .contact-addresses p{margin:0 0 .3rem}
 .contact-addresses address{font-style:normal}
 @media(max-width:620px){.contact-addresses{grid-template-columns:1fr}}
@@ -41,21 +44,21 @@
 <svg class="mast-crest" viewBox="562 20 413 517" width="413" height="517" aria-hidden="true" focusable="false"><image href="photo18.png" width="1536" height="762"/></svg>
 <span class="mast-name">St.&nbsp;Stephen’s Episcopal Church</span>
 </a><button aria-label="Menu" aria-controls="primary" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='false')">☰</button><nav id="primary" aria-label="Main"><a href="about.html">About</a><a href="worship.html">Worship</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="contact.html">Contact</a><a href="https://www.facebook.com/profile.php?id=100072022710028">Watch Live</a><a class="donate" href="give.html">GIVE</a></nav></div><main tabindex="-1" class="container" id="page" role="main">
+<section class="contact-page-title" aria-labelledby="contact-heading"><h1 id="contact-heading">Contact</h1></section>
 <section id="connect" class="page-section full-bleed-section" aria-labelledby="contact-heading">
 <style>
 #connect{display:block;min-height:0;border-top:2px solid hsl(var(--accent-hsl,205,93%,37%));background:#fff;color:var(--parish-navy);padding:clamp(2rem,4vw,3.75rem) 0}
 #connect .contact-form-wrap{width:min(92%,1225px);margin-inline:auto}
-#contact-heading{margin:0 0 clamp(1.25rem,2vw,1.85rem);color:inherit}
 #contact{scroll-margin-top:1rem}
 #contact .contact-preview-fields label:not(.signup){display:block;margin:0 0 1rem}
 #contact input:not([type=checkbox]),#contact textarea{box-sizing:border-box;display:block;width:100%;margin-top:.3rem;min-height:2.75rem;padding:.55rem;border:1px solid #a3aab0;background:#fff}
 #contact textarea{resize:vertical}
 #contact .contact-preview-fields button{min-height:44px;padding:.55rem 1.25rem;color:#fff;background:#0968aa;border:0;font:inherit;font-weight:700}
 </style>
-<div class="contact-form-wrap"><h2 id="contact-heading">Contact</h2>
+<div class="contact-form-wrap">
 <div class="contact-addresses">
-  <div><h3>Church Address:</h3><address>201 Denim Drive<br>Erwin, NC 28339</address></div>
-  <div><h3>Office Address:</h3><p><strong>Please send any mail to our Office Address:</strong></p><address>St. Stephen's Episcopal Church<br>209 Denim Dr, Erwin, NC 28339</address></div>
+  <div class="contact-address-card"><h2>Church Address:</h2><address>201 Denim Drive<br>Erwin, NC 28339</address></div>
+  <div class="contact-address-card"><h2>Office Address:</h2><p><strong>Please send any mail to our Office Address:</strong></p><address>St. Stephen's Episcopal Church<br>209 Denim Dr, Erwin, NC 28339</address></div>
 </div>
 <div id="contact" role="group" aria-label="Contact form preview" aria-describedby="contact-preview-note">
  <p id="contact-preview-note"><strong>Preview only:</strong> Online submissions are not available on this preview yet.</p>
