@@ -209,7 +209,22 @@
   background:var(--events-cream);color:var(--parish-navy);
 }
 #calendar .events-wrap {max-width:66rem;margin:auto}
-#calendar #events-heading {margin:0 0 1.5rem;color:var(--parish-navy)}
+#calendar .events-heading-row {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1.5rem}
+#calendar #events-heading {margin:0;color:var(--parish-navy)}
+#calendar .calendar-picker {position:relative;max-width:100%;z-index:2}
+#calendar .calendar-picker summary {display:flex;width:max-content;max-width:100%;box-sizing:border-box;align-items:center;gap:.65rem;min-height:44px;padding:.45rem .95rem;cursor:pointer;list-style:none;background:var(--parish-navy);color:#fff;border-radius:.25rem;font-weight:600}
+#calendar .calendar-picker summary::-webkit-details-marker {display:none}
+#calendar .calendar-picker summary::after {content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.12rem) rotate(45deg)}
+#calendar .calendar-picker[open] summary::after {transform:translateY(.12rem) rotate(225deg)}
+#calendar .calendar-picker-panel {position:absolute;inset-inline-end:0;top:calc(100% + .45rem);width:min(23rem, calc(100vw - 2.5rem));box-sizing:border-box;background:white;border:1px solid var(--events-line);border-radius:.25rem;padding:.85rem;box-shadow:0 .45rem 1.4rem #12365124}
+#calendar .calendar-picker-panel p {margin:0 .5rem .45rem;font-size:.9rem}
+#calendar .calendar-picker-panel ul {margin:0;padding:0;list-style:none}
+#calendar .calendar-picker-panel li + li {border-top:1px solid var(--events-line)}
+#calendar .calendar-picker-panel a {display:block;min-height:44px;box-sizing:border-box;padding:.5rem;color:var(--parish-navy);text-decoration:none;font-weight:600}
+#calendar .calendar-picker-panel a:hover {background:var(--events-pale-blue)}
+#calendar .calendar-picker-panel a span {display:block;font-size:.9rem;font-weight:400}
+#calendar .calendar-picker :is(summary,a):focus-visible {outline:2px solid var(--events-blue);outline-offset:2px}
+@media(max-width:650px){#calendar .events-heading-row{align-items:flex-start;flex-direction:column}#calendar .calendar-picker-panel{position:static;margin-top:.45rem;box-shadow:none}}
 #calendar .weekly-events {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 #calendar .event-card {
   min-width:0;border:1px solid var(--events-line);border-block-start:4px solid var(--events-blue);
@@ -220,13 +235,6 @@
 #calendar .event-card p:last-child {margin-bottom:0}
 #calendar .weekly-events .event-card p:last-child {margin-top:auto;padding-top:.3rem}
 #calendar .event-card .event-time {font-weight:700;color:var(--parish-navy)}
-#calendar .event-card .event-save {
-  display:inline-flex;align-items:center;min-height:44px;padding:.25em .9em;box-sizing:border-box;
-  background:var(--events-blue);color:#fff;border:1px solid var(--events-blue);border-radius:.2em;
-  font-weight:600;text-decoration:none;
-}
-#calendar .event-card .event-save:hover {background:#04568f;border-color:#04568f;text-decoration:underline;text-underline-offset:.18em}
-#calendar .event-save:focus-visible {outline:2px solid var(--events-red);outline-offset:4px}
 #calendar .upcoming-events {margin-top:clamp(2rem,5vw,3rem)}
 #calendar .upcoming-events > h3 {margin:0 0 .9rem;color:var(--parish-navy)}
 #calendar #upcoming-events-list {display:grid;gap:.85rem}
@@ -250,14 +258,22 @@
 @media(max-width:650px){#calendar .weekly-events{grid-template-columns:1fr}}
 </style>
 <div class="events-wrap">
+<div class="events-heading-row">
 <h2 id="events-heading">What's Happening at St. Stephen's</h2>
+<details class="calendar-picker" id="calendar-picker" hidden>
+<summary>Add to Google Calendar</summary>
+<div class="calendar-picker-panel">
+<p>Choose an event to save. Google Calendar opens in a new tab.</p>
+<ul id="calendar-picker-list"></ul>
+</div>
+</details>
+</div>
 <div class="weekly-events">
 <article class="event-card">
 <h3>Sunday Worship</h3>
 <p class="event-time">Sundays at 11 am</p>
 <p>Worship and Children’s Chapel.</p>
 <p id="next-sunday-date" hidden></p>
-<p id="next-sunday-save" hidden><a class="event-save" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></p>
 </article>
 <article class="event-card">
 <h3>Fun, Faith &amp; Fellowship</h3>
@@ -265,7 +281,6 @@
 <p class="event-time">Wednesdays at 6 pm</p>
 <p id="next-wednesday-date"><strong>On a holiday break.</strong> January restart date to be announced.</p>
 <p>Check this page and follow us on <a href="https://www.facebook.com/profile.php?id=100072022710028">Facebook</a> for other parish events as they’re announced.</p>
-<p id="next-wednesday-save" hidden><a class="event-save" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></p>
 </article>
 </div>
 <div class="upcoming-events" id="upcoming-events" hidden>
@@ -282,13 +297,18 @@
   const nowKey = today+"T"+t.hour+t.minute+"00";
   const asDate = key => new Date(Date.UTC(+key.slice(0,4),+key.slice(4,6)-1,+key.slice(6,8)));
   const label = key => new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}).format(asDate(key));
+  const calendarEvents = [];
   function setCalendarLink(link,{title,date,start,end,location,details}) {
     const tomorrow = asDate(date);
     tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
     const dayAfter = tomorrow.toISOString().slice(0,10).replace(/-/g,"");
-    const dates = start && end ? date+"T"+start+"/"+date+"T"+end : date+"/"+dayAfter;
+    const nextHour = String((Number(start.slice(0,2))+1)%24).padStart(2,"0")+start.slice(2);
+    const endDate = !end && start.startsWith("23") ? dayAfter : date;
+    const dates = date+"T"+start+"/"+endDate+"T"+(end || nextHour);
     const params = new URLSearchParams({action:"TEMPLATE",text:title,dates,ctz:zone});
-    if(details) params.set("details",details);
+    const note = end ? "" : "End time not announced. The one-hour calendar slot is an estimate you can edit.";
+    const description = [details,note].filter(Boolean).join("\n\n");
+    if(description) params.set("details",description);
     if(location) params.set("location",location);
     link.href = "https://calendar.google.com/calendar/render?"+params;
     link.setAttribute("aria-label","Add "+title+" on "+label(date)+" to Google Calendar");
@@ -300,9 +320,7 @@
   const dateLine = document.getElementById("next-sunday-date");
   dateLine.textContent = "Next service: "+label(sunday);
   dateLine.hidden = false;
-  const save = document.getElementById("next-sunday-save");
-  setCalendarLink(save.querySelector("a"),{title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
-  save.hidden = false;
+  calendarEvents.push({title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",time:"11 am",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
 
   // Set this to the confirmed first Wednesday (YYYYMMDD) to resume calendar links.
   const wednesdayRestart = null;
@@ -312,18 +330,16 @@
     wed.setUTCDate(wed.getUTCDate()+(daysToWed===0 && Number(t.hour)>=18 ? 7 : daysToWed));
     const wednesday = [wed.toISOString().slice(0,10).replace(/-/g,""),wednesdayRestart].sort().pop();
     const wedDate = document.getElementById("next-wednesday-date");
-    const wedSave = document.getElementById("next-wednesday-save");
     wedDate.textContent = "Next gathering: "+label(wednesday);
     wedDate.hidden = false;
-    setCalendarLink(wedSave.querySelector("a"),{title:"Fun, Faith and Fellowship Night",date:wednesday,start:"180000",end:"193000",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
-    wedSave.hidden = false;
+    calendarEvents.push({title:"Fun, Faith & Fellowship",date:wednesday,start:"180000",end:"193000",time:"6 pm",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
   }
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
   const events = [
     {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 pm"},
-    {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2 pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well.","hideCalendar":true},
-    {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5 pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",hideCalendar:true,image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
+    {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2 pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
+    {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5 pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
   const list = document.getElementById("upcoming-events-list");
@@ -334,14 +350,10 @@
     if(event.image==="christmas-eve-candlelit-sanctuary.svg") card.classList.add("event-card--christmas-eve");
     const copyTarget=event.image?document.createElement("div"):card;
     if(event.image) copyTarget.className="event-copy";
-    const heading=document.createElement("h4"), date=document.createElement("p"), link=document.createElement("a");
+    const heading=document.createElement("h4"), date=document.createElement("p");
     heading.textContent=event.title;
     date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.start ? " at " : ", ")+event.time : "");
-    link.className="event-save";
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="Add to Google Calendar";
-    if(!event.hideCalendar) setCalendarLink(link,event);
+    if(event.start && !event.hideCalendar) calendarEvents.push(event);
     copyTarget.append(heading,date);
     for (const copy of [event.location,event.details]) {
       if (!copy) continue;
@@ -349,7 +361,6 @@
       line.textContent=copy;
       copyTarget.append(line);
     }
-    if(!event.hideCalendar) copyTarget.append(link);
     if(event.image) {
       const media=document.createElement("div"), img=document.createElement("img");
       media.className="event-image";
@@ -365,6 +376,27 @@
     list.append(card);
   }
   document.getElementById("upcoming-events").hidden=!list.children.length;
+
+  const picker = document.getElementById("calendar-picker");
+  const pickerList = document.getElementById("calendar-picker-list");
+  for(const event of calendarEvents.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))) {
+    const item=document.createElement("li"), link=document.createElement("a"), when=document.createElement("span");
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent=event.title;
+    when.textContent=label(event.date)+(event.time ? " at "+event.time : "");
+    link.append(when);
+    setCalendarLink(link,event);
+    item.append(link);
+    pickerList.append(item);
+  }
+  picker.hidden=!pickerList.children.length;
+  picker.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && picker.open) {
+      picker.open=false;
+      picker.querySelector("summary").focus();
+    }
+  });
 })();
 </script>
 </section>
