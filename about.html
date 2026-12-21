@@ -16,7 +16,7 @@
 @media(max-width:760px){#footer-contact .footer-layout{grid-template-columns:1fr;grid-template-areas:"identity" "links" "copyright";gap:16px}#footer-contact .footer-crest{width:min(77vw,260px)}}
 </style>
 <style>
-.parish-leadership .lead-parish-roles{margin-top:clamp(1.6rem,4vw,2.8rem)}
+.parish-leadership .lead-parish-roles{margin-top:clamp(1.6rem,4vw,2.8rem);padding-top:clamp(1.4rem,3vw,2.2rem);border-top:2px solid hsl(var(--accent-hsl,205,93%,37%))}
 .parish-leadership .lead-parish-roles .lead-roster{margin-top:1rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.4rem}
 .parish-leadership .lead-parish-roles .lead-role-with-photo{display:flex;justify-content:flex-start;align-items:center;gap:.75rem}
 .lead-role-with-photo > div{min-width:0}
@@ -38,6 +38,8 @@
 #who-we-are.page-section > .content-wrapper, #history.page-section > .content-wrapper {
   padding-block:clamp(1.5rem, 2.6vw, 2.75rem) clamp(1.25rem, 2.2vw, 2rem);
 }
+#who-we-are.page-section > .content-wrapper {padding-bottom:clamp(2.5rem,4vw,4rem)}
+#who-we-are .who-we-are-closing {display:inline-block;max-width:100%}
 /* Size the rows to the visible content, not the old template's empty tracks. */
 :is(#who-we-are,#history) .fluid-engine {grid-template-rows:auto;align-items:center}
 :is(#who-we-are,#history) .fluid-engine > .fe-block {grid-row:1}
@@ -376,7 +378,7 @@
   }
 
 </style><div class="fluid-engine fe-696fbb2c79e1fb06f8196654"><div class="fe-block fe-block-120955fe0e90afd6cf52"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-block-type="1337" data-definition-name="website.components.html" data-sqsp-block="text" data-website-component-id="120955fe0e90afd6cf52" id="block-120955fe0e90afd6cf52"><div class="sqs-block-content"><div class="sqs-text-block-container">
-<div class="sqs-html-content" data-sqsp-text-block-content=""><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;">Who We Are</h2><p><strong>St. Stephen’s Episcopal Church</strong> is a small, historic parish with a big heart for worship, community, and service. For over 120 years, we have been part of the spiritual life of Erwin, gathering regularly for worship, fellowship, prayer, outreach, and Christian&nbsp;formation.</p><p>Supply priests lead Sunday worship and serve our parish throughout the year. Many have been part of our parish life for years. Trained lay members bring the Eucharist to those who are homebound, and we continue to care for our neighbors across Harnett&nbsp;County.</p><p>Many of us first came just to see what St. Stephen’s was like. We stayed because we felt&nbsp;welcome.</p><p>Come worship with us as we seek to know Christ and make Him known. God loves us all. No&nbsp;exceptions.</p></div>
+<div class="sqs-html-content" data-sqsp-text-block-content=""><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;">Who We Are</h2><p><strong>St. Stephen’s Episcopal Church</strong> is a small, historic parish with a big heart for worship, community, and service. For over 120 years, we have been part of the spiritual life of Erwin, gathering regularly for worship, fellowship, prayer, outreach, and Christian&nbsp;formation.</p><p>Supply priests lead Sunday worship and serve our parish throughout the year. Many have been part of our parish life for years. Trained lay members bring the Eucharist to those who are homebound, and we continue to care for our neighbors across Harnett&nbsp;County.</p><p>Many of us first came just to see what St. Stephen’s was like. We stayed because we felt&nbsp;welcome.</p><p>Come worship with us as we seek to know Christ and make Him known.<br><span class="who-we-are-closing">God loves us all. No&nbsp;exceptions.</span></p></div>
 <style id="container-styles">#block-120955fe0e90afd6cf52 {
     
     --stroke-style: none;--stroke-thickness: 6px;
@@ -707,7 +709,7 @@
   #who-we-are .fluid-engine {grid-template-columns:minmax(0,1fr)}
   #who-we-are .fluid-engine > .fe-block-2116c18a40f75ad45ff0 {grid-column:1}
 }
-.parish-leadership {background:#fff;color:var(--parish-navy);padding:clamp(2.5rem,7vw,6rem) 0}
+.parish-leadership {background:#fff;color:var(--parish-navy);padding:clamp(1.45rem,3vw,2.5rem) 0 clamp(2.5rem,7vw,6rem)}
 .parish-leadership h2,.parish-leadership h3,.parish-staff-title h2 {color:var(--parish-navy);margin:0;line-height:1.13}
 .parish-leadership #leadership-title {margin-bottom:clamp(1rem,2.5vw,1.75rem)}
 .parish-leadership h3,#parish-staff-heading {font-size:clamp(1.55rem,3vw,2.15rem)}
