@@ -47,6 +47,23 @@
   #formation .fluid-engine > .fe-block-2f3ed31cf1db5b949530 {grid-row:2}
 }
 </style>
+<style id="ministries-mobile-photo-width">
+@media (max-width:767px) {
+  /* Keep both images below the text, on the same eight-column span as the copy. */
+  :is(#youth,#outreach) .fluid-engine {grid-template-rows:auto auto;row-gap:1rem}
+  :is(#youth,#outreach) .fluid-engine > .fe-block {grid-row:1;grid-column:2 / 10}
+  #youth .fluid-engine > .fe-block-428fe471ac10bb7c1123,
+  #outreach .fluid-engine > .fe-block-ab214ef5782322df48d5 {grid-row:2;min-width:0}
+  /* Let the intrinsic photo dimensions determine height instead of the old fixed image box. */
+  :is(#block-428fe471ac10bb7c1123,#block-ab214ef5782322df48d5),
+  :is(#block-428fe471ac10bb7c1123,#block-ab214ef5782322df48d5) :is(.sqs-block-content,.fluid-image-component-root,.fluid-image-animation-wrapper,.fluid-image-container,.js-content-mode-element-wrapper,.js-content-mode-element) {display:contents}
+  :is(#youth,#outreach) .sqs-block-image .fluidImageOverlay {display:none}
+  :is(#youth,#outreach) .sqs-block-image img {
+    display:block;position:static;inset:auto;width:100%;height:auto;max-width:100%;max-height:none;
+    margin:0;aspect-ratio:auto;object-fit:contain;transform:none;
+  }
+}
+</style>
 <style id="footer-back-to-top-style">
 #footer-contact .footer-end{grid-area:copyright;display:flex;flex-direction:column;align-items:center;min-width:0}
 #footer-contact .footer-back-to-top{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;padding:0 .6rem;color:#fff;font-size:clamp(14px,1vw,18px);font-weight:500;text-decoration:none;border-radius:3px}
