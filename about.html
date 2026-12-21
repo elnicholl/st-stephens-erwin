@@ -696,7 +696,17 @@
 </section>
 <hr class="parish-staff-divider" style="width:100%;height:0;margin:0;border:0;border-top:2px solid hsl(var(--accent-hsl,205,93%,37%));">
 <style>
-.parish-leadership .lead-wrap {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+.parish-leadership .lead-wrap,
+#who-we-are .fluid-engine {width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+#who-we-are.page-section > .content-wrapper {box-sizing:border-box;width:100%;max-width:none;padding-inline:0}
+#who-we-are.page-section > .content-wrapper > .content {width:100%;max-width:none;padding-inline:0}
+#who-we-are .fluid-engine {grid-template-columns:minmax(0,15fr) minmax(0,8fr);column-gap:clamp(1.5rem,4vw,4rem)}
+#who-we-are .fluid-engine > .fe-block-120955fe0e90afd6cf52 {grid-column:1}
+#who-we-are .fluid-engine > .fe-block-2116c18a40f75ad45ff0 {grid-column:2}
+@media(max-width:767px){
+  #who-we-are .fluid-engine {grid-template-columns:minmax(0,1fr)}
+  #who-we-are .fluid-engine > .fe-block-2116c18a40f75ad45ff0 {grid-column:1}
+}
 .parish-leadership {background:#fff;color:var(--parish-navy);padding:clamp(2.5rem,7vw,6rem) 0}
 .parish-leadership h2,.parish-leadership h3,.parish-staff-title h2 {color:var(--parish-navy);margin:0;line-height:1.13}
 .parish-leadership #leadership-title {margin-bottom:clamp(1rem,2.5vw,1.75rem)}
