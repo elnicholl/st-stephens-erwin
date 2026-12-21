@@ -60,3 +60,6 @@ footer .networks svg path{fill:#076db6}
   #mast .brand{max-width:calc(88vw - 54px)}
   #mast .mast-name{font-size:clamp(17px,calc(3vw + 2px),25px)}
 }
+
+/* Keep prose endings readable without forcing a line break at a fixed viewport. */
+#page p:not(.event-time), #footer-contact :is(.footer-address,.footer-copyright){text-wrap-style:pretty}
