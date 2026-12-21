@@ -262,8 +262,8 @@
 <div class="weekly-events">
 <article class="event-card">
 <h3>Sunday Worship</h3>
-<p class="event-time">Sundays at 11 am</p>
-<p>Worship and Children’s Chapel.</p>
+<p class="event-time">Sundays at 11am</p>
+<p>Kids Church.</p>
 <p id="next-sunday-date" hidden></p>
 </article>
 <article class="event-card">
@@ -322,7 +322,7 @@
   const dateLine = document.getElementById("next-sunday-date");
   dateLine.textContent = "Next service: "+label(sunday);
   dateLine.hidden = false;
-  calendarEvents.push({title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",time:"11 am",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
+  calendarEvents.push({title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",time:"11am",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
 
   // Set this to the confirmed first Wednesday (YYYYMMDD) to resume calendar links.
   const wednesdayRestart = null;
@@ -339,9 +339,9 @@
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
   const events = [
-    {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2 pm"},
-    {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2 pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
-    {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5 pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
+    {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2pm"},
+    {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
+    {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
   const list = document.getElementById("upcoming-events-list");
