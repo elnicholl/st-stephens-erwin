@@ -209,8 +209,8 @@
   background:var(--events-cream);color:var(--parish-navy);
 }
 #calendar .events-wrap {max-width:66rem;margin:auto}
-#calendar .events-heading-row {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1.5rem}
-#calendar #events-heading {margin:0;color:var(--parish-navy)}
+#calendar .events-heading-row {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:.9rem}
+#calendar #events-heading {margin:0 0 1.5rem;color:var(--parish-navy)}
 #calendar .calendar-picker {position:relative;max-width:100%;z-index:2}
 #calendar .calendar-picker summary {display:flex;width:max-content;max-width:100%;box-sizing:border-box;align-items:center;gap:.65rem;min-height:44px;padding:.45rem .95rem;cursor:pointer;list-style:none;background:var(--parish-navy);color:#fff;border-radius:.25rem;font-weight:600}
 #calendar .calendar-picker summary::-webkit-details-marker {display:none}
@@ -236,7 +236,7 @@
 #calendar .weekly-events .event-card p:last-child {margin-top:auto;padding-top:.3rem}
 #calendar .event-card .event-time {font-weight:700;color:var(--parish-navy)}
 #calendar .upcoming-events {margin-top:clamp(2rem,5vw,3rem)}
-#calendar .upcoming-events > h3 {margin:0 0 .9rem;color:var(--parish-navy)}
+#calendar .events-heading-row > h3 {margin:0;color:var(--parish-navy)}
 #calendar #upcoming-events-list {display:grid;gap:.85rem}
 #calendar .upcoming-events .event-card {border-color:#dfd2c7;border-block-start-color:var(--events-red)}
 #calendar .upcoming-events .event-card h4 {color:var(--events-red)}
@@ -258,16 +258,7 @@
 @media(max-width:650px){#calendar .weekly-events{grid-template-columns:1fr}}
 </style>
 <div class="events-wrap">
-<div class="events-heading-row">
 <h2 id="events-heading">What's Happening at St. Stephen's</h2>
-<details class="calendar-picker" id="calendar-picker" hidden>
-<summary>Add to Google Calendar</summary>
-<div class="calendar-picker-panel">
-<p>Choose an event to save. Google Calendar opens in a new tab.</p>
-<ul id="calendar-picker-list"></ul>
-</div>
-</details>
-</div>
 <div class="weekly-events">
 <article class="event-card">
 <h3>Sunday Worship</h3>
@@ -284,7 +275,16 @@
 </article>
 </div>
 <div class="upcoming-events" id="upcoming-events" hidden>
+<div class="events-heading-row">
 <h3>Coming Up</h3>
+<details class="calendar-picker" id="calendar-picker" hidden>
+<summary>Add to Google Calendar</summary>
+<div class="calendar-picker-panel">
+<p>Choose an event to save. Google Calendar opens in a new tab.</p>
+<ul id="calendar-picker-list"></ul>
+</div>
+</details>
+</div>
 <div id="upcoming-events-list"></div>
 </div>
 </div>
@@ -375,7 +375,6 @@
     }
     list.append(card);
   }
-  document.getElementById("upcoming-events").hidden=!list.children.length;
 
   const picker = document.getElementById("calendar-picker");
   const pickerList = document.getElementById("calendar-picker-list");
@@ -391,6 +390,7 @@
     pickerList.append(item);
   }
   picker.hidden=!pickerList.children.length;
+  document.getElementById("upcoming-events").hidden=!list.children.length && picker.hidden;
   picker.addEventListener("keydown",event=>{
     if(event.key==="Escape" && picker.open) {
       picker.open=false;
