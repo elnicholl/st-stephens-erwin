@@ -80,9 +80,9 @@ footer .networks svg path{fill:#076db6}
 #page :is(.worship-visit-wrap,.worship-expect-wrap,.beliefs-section,.parish-leadership,.parish-staff,#calendar,.give-options-wrap,#connect){
   padding-block:var(--parish-section-space);
 }
-/* Sunday already ends with a white inset; do not add another white band. */
+/* Separate the cream Sunday section from the gray Wednesday banner with white. */
 #page #what-to-expect + [data-section-id="fellowship-with-all-ages"]{
-  border-block-start-width:0;
+  border-block-start:var(--parish-section-space) solid #fff;
 }
 #page .parish-leadership .lead-parish-roles,
 #page .give-other-options{
