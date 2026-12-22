@@ -63,3 +63,37 @@ footer .networks svg path{fill:#076db6}
 
 /* Keep prose endings readable without forcing a line break at a fixed viewport. */
 #page p:not(.event-time), #footer-contact :is(.footer-address,.footer-copyright){text-wrap-style:pretty}
+
+/* Shared vertical rhythm: compact title bands, matching content insets,
+   and an equal amount of breathing room on each side of a rule. */
+:root{
+  --parish-band-space:clamp(.75rem,1.2vw,1rem);
+  --parish-section-space:clamp(1.65rem,3.25vw,2.75rem);
+}
+#page .page-section.section-height--custom[data-section-theme="light"] > .content-wrapper{
+  padding-block:calc(var(--parish-band-space) - 2px);
+}
+#page :is(.give-title,.contact-page-title){
+  padding-block:var(--parish-band-space);
+}
+#page :is(#who-we-are,#history,#liturgy,#music,#serve-with-us,#formation,#youth,#outreach).page-section > .content-wrapper,
+#page :is(.worship-visit-wrap,.worship-expect-wrap,.beliefs-section,.parish-leadership,.parish-staff,#calendar,.give-options-wrap,#connect){
+  padding-block:var(--parish-section-space);
+}
+/* Sunday already ends with a white inset; do not add another white band. */
+#page #what-to-expect + [data-section-id="fellowship-with-all-ages"]{
+  border-block-start-width:0;
+}
+#page .parish-leadership .lead-parish-roles,
+#page .give-other-options{
+  margin-block-start:var(--parish-section-space);
+  padding-block-start:var(--parish-section-space);
+}
+#page .parish-leadership .lead-visiting,
+#page #calendar .upcoming-events{
+  margin-block-start:var(--parish-section-space);
+}
+#page #connect .contact-addresses{margin-block-end:var(--parish-section-space)}
+#page :is(.give-other-options section,#contact) > :is(p,address):last-child{
+  margin-block-end:0;
+}
