@@ -48,6 +48,18 @@
 </style>
 <style id="worship-mobile-photo-width">
 .phone-flow-photo {display:none}
+/* Let the section height follow the real photo and copy rather than fixed template rows. */
+@media (min-width:768px){
+  #page :is(#liturgy,#music) .fluid-engine {grid-template-rows:auto;align-items:start}
+  #page :is(#liturgy,#music) .fluid-engine > .fe-block {grid-row:1;min-width:0}
+  #page :is(#liturgy,#music) .fluid-engine > .fe-block:has(img.phone-flow-photo) {align-self:center}
+  #page :is(#block-d8e45162bfcd02c0a2c1,#block-e2b3d42fcc51c188aece) {display:none}
+  #page :is(#liturgy,#music) .fe-block > img.phone-flow-photo {
+    display:block;position:static;width:100%;height:auto;max-width:100%;margin:0;
+  }
+}
+#page :is(#liturgy,#music) .sqs-html-content > p:last-child {margin-bottom:0}
+
 @media (max-width:767px) {
   :is(#liturgy,#music) .fluid-engine {grid-template-rows:auto auto;row-gap:1rem}
   :is(#liturgy,#music) .fluid-engine > .fe-block {grid-row:1;grid-column:2 / 10}
