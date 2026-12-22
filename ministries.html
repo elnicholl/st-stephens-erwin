@@ -49,6 +49,17 @@
 </style>
 <style id="ministries-mobile-photo-width">
 .phone-flow-photo {display:none}
+@media (min-width:768px){
+  #page #youth .fluid-engine {grid-template-rows:auto;align-items:start}
+  #page #youth .fluid-engine > .fe-block {grid-row:1;min-width:0}
+  #page #youth .fe-block-428fe471ac10bb7c1123 {align-self:center}
+  #page #youth #block-428fe471ac10bb7c1123 {display:none}
+  #page #youth .fe-block > img.phone-flow-photo {
+    display:block;position:static;width:100%;height:auto;max-width:100%;margin:0;
+  }
+}
+#page #youth .sqs-html-content > p:last-child {margin-bottom:0}
+
 @media (max-width:767px) {
   :is(#youth,#outreach) .fluid-engine {grid-template-rows:auto auto;row-gap:1rem}
   :is(#youth,#outreach) .fluid-engine > .fe-block {grid-row:1;grid-column:2 / 10}
