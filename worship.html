@@ -274,13 +274,18 @@ hr.worship-liturgy-divider{scroll-margin-top:1rem;box-sizing:border-box;width:mi
 .beliefs-section .beliefs-cards p{font-family:var(--body-font-font-family,Inter,Arial,sans-serif)}
 .beliefs-section .beliefs-foundations{max-width:62rem;margin-block-start:clamp(1.25rem,3vw,2rem);margin-inline:auto}
 .beliefs-section .beliefs-foundations h3{margin:0 0 .7rem;color:inherit;font-family:var(--heading-font-font-family);font-size:clamp(1.45rem,2.3vw,1.95rem);line-height:1.2}
-.beliefs-section .beliefs-cards{display:grid;gap:.55rem}
-.beliefs-section .belief-card{background:#e7edf1;border-left:3px solid #477591;border-radius:3px;padding:.85rem 1.05rem;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);column-gap:1.3rem;align-items:baseline}
-.beliefs-section .belief-card h4{margin:0;color:inherit;font:700 .98rem/1.25 var(--body-font-font-family,Inter,Arial,sans-serif);white-space:nowrap}
+.beliefs-section .beliefs-cards{display:grid;gap:.7rem}
+.beliefs-section .belief-card{background:#e7edf1;border-left:3px solid #477591;border-radius:3px;padding:.85rem 1.05rem;display:grid;grid-template-columns:10rem minmax(0,1fr);column-gap:1.3rem;align-items:center}
+.beliefs-section .belief-thumbnail{margin:0;width:100%;aspect-ratio:4/3;overflow:hidden}
+.beliefs-section .belief-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(1.14) contrast(.98)}
+.beliefs-section .belief-thumbnail--font img{object-fit:contain;object-position:center}
+.beliefs-section .belief-card h4{margin:0 0 .25rem;color:inherit;font:700 .98rem/1.25 var(--body-font-font-family,Inter,Arial,sans-serif)}
 .beliefs-section .belief-card p:last-child{margin-bottom:0}
 .beliefs-section .beliefs-photo{margin:0}
 .beliefs-section .beliefs-photo img{display:block;width:100%;height:auto}
-@media(max-width:760px){.beliefs-section .belief-card{grid-template-columns:minmax(0,1fr);row-gap:.35rem}.beliefs-section .beliefs-layout{grid-template-columns:minmax(0,1fr)}.beliefs-section .beliefs-wrap{width:min(88%,34rem)}}
+@media(max-width:760px){.beliefs-section .beliefs-layout{grid-template-columns:minmax(0,1fr)}.beliefs-section .beliefs-wrap{width:min(88%,34rem)}}
+@media(max-width:600px){.beliefs-section .belief-card{grid-template-columns:6rem minmax(0,1fr);gap:.75rem;padding:.8rem}.beliefs-section .belief-card-text{display:contents}.beliefs-section .belief-card h4{margin:0;font-size:.95rem}.beliefs-section .belief-card p{grid-column:1/-1}.beliefs-section .belief-thumbnail{aspect-ratio:4/3}}
+@media(max-width:375px){.beliefs-section .belief-card{grid-template-columns:minmax(0,1fr)}.beliefs-section .belief-thumbnail{width:8rem}}
 </style>
 <div class="beliefs-wrap">
  <h2 id="beliefs-heading">What We Believe</h2>
@@ -294,18 +299,24 @@ hr.worship-liturgy-divider{scroll-margin-top:1rem;box-sizing:border-box;width:mi
   <h3 id="foundations-heading">Foundations of Our Worship</h3>
   <div class="beliefs-cards">
     <section class="belief-card" aria-labelledby="belief-card-1">
+     <figure class="belief-thumbnail"><img src="foundations-prayer-book.webp" alt="An open prayer book at St. Stephen’s" width="800" height="533" loading="lazy" decoding="async"></figure>
+     <div class="belief-card-text">
      <h4 id="belief-card-1">Book of Common Prayer</h4>
-<p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Book of Common Prayer is a treasure chest full of devotional and teaching resources for individuals and congregations, but it is also the primary symbol of our unity. We, who are many and diverse, come together in Christ through our worship, our common&nbsp;prayer. </p>
+<p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Book of Common Prayer is a treasure chest full of devotional and teaching resources for individuals and congregations, but it is also the primary symbol of our unity. We, who are many and diverse, come together in Christ through our worship, our common&nbsp;prayer. </p></div>
 
     </section>
     <section class="belief-card" aria-labelledby="belief-card-2">
+     <figure class="belief-thumbnail"><img src="foundations-bible.webp" alt="The ornate Gospel book at St. Stephen’s" width="800" height="475" loading="lazy" decoding="async"></figure>
+     <div class="belief-card-text">
      <h4 id="belief-card-2">The Bible</h4>
-<p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Bible is our foundation, understood through tradition and reason, containing all things necessary for salvation. Our worship is filled with Scripture from beginning to end. Approximately 70% of the Book of Common Prayer comes directly from the&nbsp;Bible. </p>
+<p data-rte-preserve-empty="true" style="white-space:pre-wrap;">The Bible is our foundation, understood through tradition and reason, containing all things necessary for salvation. Our worship is filled with Scripture from beginning to end. Approximately 70% of the Book of Common Prayer comes directly from the&nbsp;Bible. </p></div>
 
     </section>
     <section class="belief-card" aria-labelledby="belief-card-3">
+     <figure class="belief-thumbnail belief-thumbnail--font"><img src="foundations-baptismal-font.webp" alt="Gold cross atop the baptismal font at St. Stephen’s" width="800" height="683" loading="lazy" decoding="async"></figure>
+     <div class="belief-card-text">
      <h4 id="belief-card-3">The Creeds</h4>
-<p data-rte-preserve-empty="true" style="white-space:pre-wrap;">In the two foundational statements of faith—the Apostles’ Creed used at baptism, and the Nicene Creed used at communion—we join Christians throughout the ages in affirming our faith in the one God who created us, redeemed us, and sanctifies&nbsp;us. </p>
+<p data-rte-preserve-empty="true" style="white-space:pre-wrap;">In the two foundational statements of faith—the Apostles’ Creed used at baptism, and the Nicene Creed used at communion—we join Christians throughout the ages in affirming our faith in the one God who created us, redeemed us, and sanctifies&nbsp;us. </p></div>
 
     </section>
   </div>
