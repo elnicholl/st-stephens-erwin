@@ -255,6 +255,9 @@
 #calendar .upcoming-events .event-card--text {--date-badge-color:var(--parish-navy);background:#e7edf1;border-color:#c8d5de;border-block-start-color:var(--events-blue);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(.8rem,2vw,1.25rem)}
 #calendar .upcoming-events .event-card--text.event-card--date-red{--date-badge-color:var(--events-red);border-block-start-color:var(--events-red)}
 #calendar .event-card--text .event-copy{min-width:0;border-left:1px solid #b7c9d4;padding-left:clamp(.8rem,2vw,1.25rem)}
+#calendar .event-card--text .event-meta{display:flex;align-items:flex-start;gap:.5rem}
+#calendar .event-card--text .event-meta svg{display:block;width:1.05em;height:1.05em;flex:0 0 1.05em;margin-top:.2em;color:var(--parish-navy)}
+#calendar .event-card--text .event-meta span{min-width:0}
 #calendar .event-date-badge{box-sizing:border-box;width:clamp(6.2rem,10vw,8.5rem);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;background:var(--date-badge-color);color:#fff;border-radius:50%;box-shadow:inset 0 0 0 3px var(--date-badge-color),inset 0 0 0 5px #fff;font-family:var(--heading-font-font-family),"Goudy Old Style",Georgia,serif;line-height:1}
 #calendar .event-date-badge-month,#calendar .event-date-badge-weekday{font-size:clamp(.82rem,1.4vw,1.25rem);letter-spacing:.09em;font-weight:600}
 #calendar .event-date-badge-day{font-size:clamp(2.4rem,4vw,3.3rem);line-height:1.02}
@@ -373,6 +376,22 @@
   ];
   const list = document.getElementById("upcoming-events-list");
   let consecutiveTextCards = 0;
+  function eventMeta(line,kind) {
+    const ns="http://www.w3.org/2000/svg";
+    const svg=document.createElementNS(ns,"svg");
+    for(const [name,value] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"1.7","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",focusable:"false"})) svg.setAttribute(name,value);
+    const shapes=kind==="calendar"?[["rect",{x:"3",y:"5",width:"18",height:"16",rx:"2"}],["path",{d:"M7 3v4m10-4v4M3 10h18"}]]:[["path",{d:"M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"}],["circle",{cx:"12",cy:"10",r:"2.7"}]];
+    for(const [tag,attrs] of shapes){
+      const el=document.createElementNS(ns,tag);
+      for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+      svg.append(el);
+    }
+    const copy=document.createElement("span");
+    copy.textContent=line.textContent;
+    line.textContent="";
+    line.className="event-meta";
+    line.append(svg,copy);
+  }
   for(const event of events.sort((a,b)=>(a.date+(a.start??"")).localeCompare(b.date+(b.start??"")))) {
     if(event.date<today || (event.start && event.date+"T"+event.start<=nowKey)) continue;
     const card=document.createElement("article");
@@ -401,13 +420,15 @@
     const heading=document.createElement("h4"), date=document.createElement("p");
     heading.textContent=event.title;
     date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.timeSeparator ?? (event.start ? " at " : ", "))+event.time : "");
+    if(!event.image) eventMeta(date,"calendar");
     if(event.start && !event.hideCalendar) calendarEvents.push(event);
     copyTarget.append(heading,date);
     const keepLastWords = copy => copy.replace(/(\S+) (\S+)$/, "$1\u00a0$2");
-    for (const copy of [event.location,event.details]) {
+    for (const [kind,copy] of [["location",event.location],["details",event.details]]) {
       if (!copy) continue;
       const line=document.createElement("p");
       line.textContent=keepLastWords(copy);
+      if(!event.image && kind==="location") eventMeta(line,"location");
       copyTarget.append(line);
     }
     if(event.book) {
