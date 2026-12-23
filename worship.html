@@ -280,6 +280,7 @@ hr.worship-liturgy-divider{scroll-margin-top:1rem;box-sizing:border-box;width:mi
 .beliefs-section .belief-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(1.14) contrast(.98)}
 .beliefs-section .belief-thumbnail--font img{object-fit:contain;object-position:center}
 .beliefs-section .belief-thumbnail img[src="foundations-bible-bright.webp"]{filter:none}
+.beliefs-section .belief-thumbnail img[src="foundations-prayer-book.webp"]{filter:url(#prayer-book-shadow-lift)}
 .beliefs-section .belief-card h4{margin:0 0 .25rem;color:inherit;font:700 .98rem/1.25 var(--body-font-font-family,Inter,Arial,sans-serif)}
 .beliefs-section .belief-card p:last-child{margin-bottom:0}
 .beliefs-section .beliefs-photo{margin:0}
@@ -297,6 +298,7 @@ hr.worship-liturgy-divider{scroll-margin-top:1rem;box-sizing:border-box;width:mi
   <figure class="beliefs-photo"><img alt="Acolytes process through the St. Stephen’s sanctuary" width="1000" height="823" loading="lazy" decoding="async" src="serve-with-us-acolytes.webp" style="display:block;object-position:50% 50%;object-fit:contain;" /></figure>
  </div>
  <section class="beliefs-foundations" aria-labelledby="foundations-heading">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="prayer-book-shadow-lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".62" offset="0"/><feFuncG type="gamma" amplitude="1" exponent=".62" offset="0"/><feFuncB type="gamma" amplitude="1" exponent=".62" offset="0"/></feComponentTransfer></filter></defs></svg>
   <h3 id="foundations-heading">Foundations of Our Worship</h3>
   <div class="beliefs-cards">
     <section class="belief-card" aria-labelledby="belief-card-1">
