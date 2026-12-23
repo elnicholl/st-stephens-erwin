@@ -282,6 +282,10 @@
 #calendar .event-card--bake-and-pray .event-copy {align-self:center}
 #calendar .event-card--bake-and-pray .event-image {display:grid;place-items:center;padding:1rem;background:#f3ece0;aspect-ratio:auto}
 #calendar .event-card--bake-and-pray .event-image img {position:static;width:auto;height:auto;max-width:100%;max-height:19rem;object-fit:contain;transform:none}
+#calendar .event-sign-up {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem .85rem;margin-top:.9rem}
+#calendar .event-sign-up-button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;box-sizing:border-box;padding:.6rem 1.25rem;border:0;border-radius:.25rem;background:var(--parish-navy);color:#fff;font-family:var(--body-font-font-family),Arial,sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.06em;text-decoration:none}
+#calendar .event-sign-up-button:disabled{opacity:.7;cursor:not-allowed}
+#calendar .event-sign-up-note{font-size:.86rem;color:var(--parish-navy)}
 #calendar .event-book-link {color:var(--parish-navy);font-style:italic;font-weight:600;text-decoration:none}
 #calendar .event-card--bake-and-pray .event-book-link:hover,#calendar .event-card--bake-and-pray .event-book-link:focus-visible {color:#a65a37}
 #calendar [hidden] {display:none!important}
@@ -374,7 +378,7 @@
     {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2pm"},
     {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
     {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the coffee room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
-    {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":", ","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray"},
+    {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":", ","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","registrationPending":true,"image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
   // Design-only comparison. This sample is omitted from the regular events page and calendar.
@@ -451,6 +455,29 @@
       strong.textContent=keepLastWords(event.signUp);
       line.append(strong);
       copyTarget.append(line);
+    }
+    if(event.registrationPending || event.registrationUrl) {
+      const actions=document.createElement("div");
+      const button=document.createElement(event.registrationUrl?"a":"button");
+      actions.className="event-sign-up";
+      button.className="event-sign-up-button";
+      button.textContent="SIGN UP";
+      if(event.registrationUrl) {
+        button.href=event.registrationUrl;
+        button.target="_blank";
+        button.rel="noopener noreferrer";
+      } else {
+        button.type="button";
+        button.disabled=true;
+      }
+      actions.append(button);
+      if(!event.registrationUrl) {
+        const note=document.createElement("span");
+        note.className="event-sign-up-note";
+        note.textContent="Online registration coming soon.";
+        actions.append(note);
+      }
+      copyTarget.append(actions);
     }
     if(event.image) {
       const media=document.createElement("div"), img=document.createElement("img");
