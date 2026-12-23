@@ -253,7 +253,10 @@
 #calendar .upcoming-events .event-card h4 {color:var(--events-red)}
 #calendar .upcoming-events .event-card--bake-and-pray h4 {color:#a65a37}
 #calendar .upcoming-events .event-card--text {--date-badge-color:var(--parish-navy);background:#e7edf1;border-color:#c8d5de;border-block-start-color:var(--events-blue);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(.8rem,2vw,1.25rem)}
-#calendar .upcoming-events .event-card--text.event-card--date-red{--date-badge-color:var(--events-red);border-block-start-color:var(--events-red)}
+#calendar .upcoming-events .event-card.event-card--accent-red{--date-badge-color:var(--events-red);border-block-start-color:var(--events-red)}
+#calendar .upcoming-events .event-card.event-card--accent-blue{--date-badge-color:var(--parish-navy);border-block-start-color:var(--events-blue)}
+#calendar .upcoming-events .event-card--photo.event-card--accent-blue h4{color:var(--parish-navy)}
+#calendar .upcoming-events .event-card--bake-and-pray.event-card--accent-blue h4{color:#a65a37}
 #calendar .event-card--text .event-copy{min-width:0;border-left:1px solid #b7c9d4;padding-left:clamp(.8rem,2vw,1.25rem)}
 #calendar .event-card--text .event-meta{display:flex;align-items:flex-start;gap:.5rem}
 #calendar .event-card--text .event-meta svg{display:block;width:1.05em;height:1.05em;flex:0 0 1.05em;margin-top:.2em;color:var(--parish-navy)}
@@ -379,7 +382,7 @@
     events.push({title:"Sample Event (Layout Preview)",date:"20270118",showYear:true,location:"Downstairs Parish Hall (example)",details:"For design comparison only. This is not a scheduled parish event.",hideCalendar:true});
   }
   const list = document.getElementById("upcoming-events-list");
-  let consecutiveTextCards = 0;
+  let visibleEventIndex = 0;
   function eventMeta(line,kind) {
     const ns="http://www.w3.org/2000/svg";
     const svg=document.createElementNS(ns,"svg");
@@ -400,14 +403,12 @@
     if(event.date<today || (event.start && event.date+"T"+event.start<=nowKey)) continue;
     const card=document.createElement("article");
     card.className="event-card "+(event.image?"event-card--photo":"event-card--text");
+    card.classList.add(visibleEventIndex++ % 2 === 0 ? "event-card--accent-red" : "event-card--accent-blue");
     if(event.image==="christmas-eve-candlelit-sanctuary.svg") card.classList.add("event-card--christmas-eve");
     if(event.cardStyle) card.classList.add(event.cardStyle);
     const copyTarget=document.createElement("div");
     copyTarget.className="event-copy";
-    if(event.image) {
-      consecutiveTextCards=0;
-    } else {
-      if(consecutiveTextCards++ % 2 === 1) card.classList.add("event-card--date-red");
+    if(!event.image) {
       const badge=document.createElement("div"), day=asDate(event.date);
       badge.className="event-date-badge";
       badge.setAttribute("aria-hidden","true");
