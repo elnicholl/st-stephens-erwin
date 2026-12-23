@@ -252,7 +252,15 @@
 #calendar .upcoming-events .event-card {border-color:#dfd2c7;border-block-start-color:var(--events-red)}
 #calendar .upcoming-events .event-card h4 {color:var(--events-red)}
 #calendar .upcoming-events .event-card--bake-and-pray h4 {color:#a65a37}
-#calendar .upcoming-events .event-card--text {background:#e7edf1;border-color:#c8d5de;border-block-start-color:var(--events-blue)}
+#calendar .upcoming-events .event-card--text {--date-badge-color:var(--parish-navy);background:#e7edf1;border-color:#c8d5de;border-block-start-color:var(--events-blue);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(.8rem,2vw,1.25rem)}
+#calendar .upcoming-events .event-card--text.event-card--date-red{--date-badge-color:var(--events-red);border-block-start-color:var(--events-red)}
+#calendar .event-card--text .event-copy{min-width:0;border-left:1px solid #b7c9d4;padding-left:clamp(.8rem,2vw,1.25rem)}
+#calendar .event-date-badge{box-sizing:border-box;width:clamp(6.2rem,10vw,8.5rem);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;background:var(--date-badge-color);color:#fff;border-radius:50%;box-shadow:inset 0 0 0 3px var(--date-badge-color),inset 0 0 0 5px #fff;font-family:var(--heading-font-font-family),"Goudy Old Style",Georgia,serif;line-height:1}
+#calendar .event-date-badge-month,#calendar .event-date-badge-weekday{font-size:clamp(.82rem,1.4vw,1.25rem);letter-spacing:.09em;font-weight:600}
+#calendar .event-date-badge-day{font-size:clamp(2.4rem,4vw,3.3rem);line-height:1.02}
+#calendar .event-date-badge-weekday{margin-top:.12em;padding-top:.25em;border-top:1px solid #fff}
+@media(max-width:480px){#calendar .event-date-badge{width:5.4rem}#calendar .event-date-badge-day{font-size:2.3rem}#calendar .event-date-badge-month,#calendar .event-date-badge-weekday{font-size:.8rem}#calendar .upcoming-events .event-card--text{gap:.75rem;padding:1rem}#calendar .event-card--text .event-copy{padding-left:.75rem}}
+@media(max-width:340px){#calendar .upcoming-events .event-card--text{grid-template-columns:1fr}#calendar .event-card--text .event-copy{border-left:0;padding-left:0}}
 #calendar .upcoming-events .event-card--text h4 {color:var(--parish-navy)}
 #calendar .upcoming-events .event-card--photo {display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,35%);padding:0;overflow:hidden}
 #calendar .event-card--photo .event-copy {min-width:0;padding:clamp(1.15rem,3vw,1.85rem)}
@@ -364,14 +372,32 @@
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
   const list = document.getElementById("upcoming-events-list");
+  let consecutiveTextCards = 0;
   for(const event of events.sort((a,b)=>(a.date+(a.start??"")).localeCompare(b.date+(b.start??"")))) {
     if(event.date<today || (event.start && event.date+"T"+event.start<=nowKey)) continue;
     const card=document.createElement("article");
     card.className="event-card "+(event.image?"event-card--photo":"event-card--text");
     if(event.image==="christmas-eve-candlelit-sanctuary.svg") card.classList.add("event-card--christmas-eve");
     if(event.cardStyle) card.classList.add(event.cardStyle);
-    const copyTarget=event.image?document.createElement("div"):card;
-    if(event.image) copyTarget.className="event-copy";
+    const copyTarget=document.createElement("div");
+    copyTarget.className="event-copy";
+    if(event.image) {
+      consecutiveTextCards=0;
+    } else {
+      if(consecutiveTextCards++ % 2 === 1) card.classList.add("event-card--date-red");
+      const badge=document.createElement("div"), day=asDate(event.date);
+      badge.className="event-date-badge";
+      badge.setAttribute("aria-hidden","true");
+      const month=new Intl.DateTimeFormat("en-US",{month:"short",timeZone:"UTC"}).format(day).toUpperCase();
+      const weekday=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"UTC"}).format(day).toUpperCase();
+      for(const [part,value] of [["month",month],["day",String(day.getUTCDate())],["weekday",weekday]]) {
+        const span=document.createElement("span");
+        span.className="event-date-badge-"+part;
+        span.textContent=value;
+        badge.append(span);
+      }
+      card.append(badge);
+    }
     const heading=document.createElement("h4"), date=document.createElement("p");
     heading.textContent=event.title;
     date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.timeSeparator ?? (event.start ? " at " : ", "))+event.time : "");
@@ -411,6 +437,8 @@
       img.height=event.imageHeight??920;
       media.append(img);
       card.append(copyTarget,media);
+    } else {
+      card.append(copyTarget);
     }
     list.append(card);
   }
