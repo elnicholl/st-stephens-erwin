@@ -374,6 +374,10 @@
     {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":", ","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"details":"All parish members are encouraged to attend. Time to be announced.","hideCalendar":true}
   ];
+  // Design-only comparison. This sample is omitted from the regular events page and calendar.
+  if(new URLSearchParams(window.location.search).get("preview-date-badges")==="1") {
+    events.push({title:"Sample Event (Layout Preview)",date:"20270118",showYear:true,location:"Downstairs Parish Hall (example)",details:"For design comparison only. This is not a scheduled parish event.",hideCalendar:true});
+  }
   const list = document.getElementById("upcoming-events-list");
   let consecutiveTextCards = 0;
   function eventMeta(line,kind) {
