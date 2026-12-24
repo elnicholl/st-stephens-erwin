@@ -380,7 +380,7 @@
     {title:"Vestry Meeting",date:"20261220",start:"140000",end:"150000",time:"2pm"},
     {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
     {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the Coffee Room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
-    {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":", ","location":"Parish Hall","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","registrationPending":true,"image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray"},
+    {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":" | ","location":"Parish Hall","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","registrationPending":true,"image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"time":"directly after the 11:00 service","timeSeparator":", ","location":"Church Sanctuary","details":"All parish members are encouraged to attend.","hideCalendar":true}
   ];
   // Design-only comparison. This sample is omitted from the regular events page and calendar.
@@ -431,7 +431,7 @@
     const heading=document.createElement("h4"), date=document.createElement("p");
     heading.textContent=event.title;
     date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.timeSeparator ?? (event.start ? " at " : ", "))+event.time : "");
-    if(event.title==="Christmas Eve Service") {
+    if(event.title==="Christmas Eve Service" || event.title==="Bake & Pray") {
       const strong=document.createElement("strong");
       strong.textContent=date.textContent;
       date.replaceChildren(strong);
