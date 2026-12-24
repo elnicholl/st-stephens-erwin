@@ -135,3 +135,25 @@ footer .networks svg path{fill:#076db6}
     display:block;position:static;width:100%;height:auto;max-width:100%;margin:0;
   }
 }
+
+
+/* Inline links share the same unobtrusive visual language. Navigation and buttons retain their own styles. */
+#page a.parish-inline-link,#page a.parish-inline-link:visited {
+  color:#0968aa;
+  text-decoration:none;
+}
+#page a.parish-inline-link:hover,#page a.parish-inline-link:focus-visible {
+  color:var(--parish-navy);
+  text-decoration:none;
+}
+#page a.parish-inline-link:focus-visible {
+  outline:2px solid var(--parish-navy);
+  outline-offset:2px;
+}
+#page .parish-link-icon {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  margin-right:.32em;
+  vertical-align:-.14em;
+}
