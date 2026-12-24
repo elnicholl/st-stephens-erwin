@@ -97,3 +97,41 @@ footer .networks svg path{fill:#076db6}
 #page :is(.give-other-options section,#contact) > :is(p,address):last-child{
   margin-block-end:0;
 }
+
+
+/* Responsive typography: preserve proper names and avoid awkward final lines. */
+#page :is(p,figcaption,.event-meta > span), #footer-contact :is(.footer-address,.footer-copyright) {
+  text-wrap:pretty;
+}
+#page :is(h1,h2,h3,h4,h5,h6) {text-wrap:balance}
+.parish-keep-phrase {
+  display:inline-block;
+  max-width:100%;
+  white-space:normal;
+  text-wrap:balance;
+  vertical-align:baseline;
+}
+/* Give portrait rosters enough room for full names, even at tablet widths. */
+@media(max-width:960px) {
+  #page .parish-leadership .lead-parish-roles .lead-roster {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:880px) {
+  #page .parish-leadership .lead-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px) {
+  #page .parish-leadership .lead-parish-roles .lead-roster {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px) {
+  #page .parish-leadership .lead-vestry-copy .lead-roster {grid-template-columns:minmax(0,1fr)}
+}
+/* Outreach: use the actual text and photo heights rather than leftover grid rows. */
+#page #outreach.page-section {min-height:0}
+#page #outreach .sqs-html-content > p:last-child {margin-bottom:0}
+@media(min-width:768px) {
+  #page #outreach .fluid-engine {grid-template-rows:auto;align-items:center}
+  #page #outreach .fluid-engine > .fe-block {grid-row:1;min-width:0}
+  #page #outreach #block-ab214ef5782322df48d5 {display:none}
+  #page #outreach .fe-block > img.phone-flow-photo {
+    display:block;position:static;width:100%;height:auto;max-width:100%;margin:0;
+  }
+}
