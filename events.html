@@ -431,6 +431,11 @@
     const heading=document.createElement("h4"), date=document.createElement("p");
     heading.textContent=event.title;
     date.textContent=label(event.date)+(event.showYear ? ", "+event.date.slice(0,4) : "")+(event.time ? (event.timeSeparator ?? (event.start ? " at " : ", "))+event.time : "");
+    if(event.title==="Christmas Eve Service") {
+      const strong=document.createElement("strong");
+      strong.textContent=date.textContent;
+      date.replaceChildren(strong);
+    }
     if(!event.image) eventMeta(date,"calendar");
     if(event.start && !event.hideCalendar) calendarEvents.push(event);
     copyTarget.append(heading,date);
