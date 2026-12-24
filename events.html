@@ -282,6 +282,8 @@
 #calendar .event-card--bake-and-pray .event-copy {align-self:center}
 #calendar .event-card--bake-and-pray .event-image {display:grid;place-items:center;padding:1rem;background:#f3ece0;aspect-ratio:auto}
 #calendar .event-card--bake-and-pray .event-image img {position:static;width:auto;height:auto;max-width:100%;max-height:19rem;object-fit:contain;transform:none}
+#calendar .event-book-image-link{display:grid;place-items:center;max-width:100%;min-width:0;text-decoration:none}
+#calendar .event-book-image-link:focus-visible{outline:2px solid var(--parish-navy);outline-offset:4px}
 #calendar .event-sign-up {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem .85rem;margin-top:.9rem}
 #calendar .event-sign-up-button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;box-sizing:border-box;padding:.6rem 1.25rem;border:0;border-radius:.25rem;background:var(--parish-navy);color:#fff;font-family:var(--body-font-font-family),Arial,sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.06em;text-decoration:none}
 #calendar .event-sign-up-button:disabled{opacity:.7;cursor:not-allowed}
@@ -488,7 +490,18 @@
       img.decoding="async";
       img.width=event.imageWidth??800;
       img.height=event.imageHeight??920;
-      media.append(img);
+      if(event.book?.url) {
+        const imageLink=document.createElement("a");
+        imageLink.href=event.book.url;
+        imageLink.target="_blank";
+        imageLink.rel="noopener noreferrer";
+        imageLink.className="event-book-image-link";
+        imageLink.setAttribute("aria-label","View "+event.book.title+" on Amazon (opens in a new tab)");
+        imageLink.append(img);
+        media.append(imageLink);
+      } else {
+        media.append(img);
+      }
       card.append(copyTarget,media);
     } else {
       card.append(copyTarget);
