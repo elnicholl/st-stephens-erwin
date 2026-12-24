@@ -400,10 +400,9 @@
       svg.append(el);
     }
     const copy=document.createElement("span");
-    copy.textContent=line.textContent;
-    line.textContent="";
+    copy.append(...Array.from(line.childNodes));
     line.className="event-meta";
-    line.append(svg,copy);
+    line.replaceChildren(svg,copy);
   }
   for(const event of events.sort((a,b)=>(a.date+(a.start??"")).localeCompare(b.date+(b.start??"")))) {
     if(event.date<today || (event.start && event.date+"T"+event.start<=nowKey)) continue;
