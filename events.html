@@ -337,7 +337,7 @@
   const asDate = key => new Date(Date.UTC(+key.slice(0,4),+key.slice(4,6)-1,+key.slice(6,8)));
   const label = key => new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}).format(asDate(key));
   const calendarEvents = [];
-  function setCalendarLink(link,{title,date,start,end,allDay,time,location,calendarLocation,details,book,signUp}) {
+  function setCalendarLink(link,{title,date,start,end,allDay,time,location,calendarLocation,details,calendarDetails,book,signUp}) {
     const tomorrow = asDate(date);
     tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
     const dayAfter = tomorrow.toISOString().slice(0,10).replace(/-/g,"");
@@ -351,7 +351,7 @@
     }
     const params = new URLSearchParams({action:"TEMPLATE",text:title,dates,ctz:zone});
     const note = allDay ? (time || "") : (end ? "" : "End time not announced. The one-hour calendar slot is an estimate you can edit.");
-    const description = [allDay ? note : "",details,book ? book.before+book.title+book.after+"\n"+book.url : "",signUp,allDay ? "" : note].filter(Boolean).join("\n\n");
+    const description = [allDay ? note : "",calendarDetails,details,book ? book.before+book.title+book.after+"\n"+book.url : "",signUp,allDay ? "" : note].filter(Boolean).join("\n\n");
     if(description) params.set("details",description);
     if(calendarLocation || location) params.set("location",calendarLocation || location);
     link.href = "https://calendar.google.com/calendar/render?"+params;
@@ -386,7 +386,7 @@
     {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
     {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the Coffee\u00a0Room for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
     {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":" | ","location":"Parish\u00a0Hall","book":{"title":"Bake & Pray: Liturgies and Recipes for Baking Bread as a Spiritual Practice","url":"https://a.co/d/0iBa2D7t","before":"Kendall\u00a0Vanderslice, author of ","after":", will lead each of us in creating our own loaf of bread from flour, salt, yeast, and water, while she explains how bread throughout history is intertwined in our own spiritual growth."},"signUp":"Sign up is required. See the sheet on the bulletin board.","registrationPending":true,"image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray"},
-    {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"time":"Directly after the 11:00 service","timeSeparator":" | ","location":"Church\u00a0Sanctuary","details":"All parish members are encouraged to attend.","allDay":true,"calendarLocation":"Church Sanctuary, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"}
+    {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"time":"Directly after the 11:00 service","timeSeparator":" | ","location":"Church\u00a0Sanctuary","details":"All parish members are encouraged to attend.","start":"120000","calendarTime":"12pm (approximately)","calendarDetails":"Directly after the 11:00 service, expected around noon.","calendarLocation":"Church Sanctuary, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"}
   ];
   // Design-only comparison. This sample is omitted from the regular events page and calendar.
   if(new URLSearchParams(window.location.search).get("preview-date-badges")==="1") {
@@ -526,7 +526,8 @@
     link.target="_blank";
     link.rel="noopener noreferrer";
     link.textContent=event.title;
-    when.textContent=label(event.date)+(event.time ? (event.timeSeparator ?? " at ")+event.time : "");
+    const pickerTime=event.calendarTime || event.time;
+    when.textContent=label(event.date)+(pickerTime ? (event.timeSeparator ?? " at ")+pickerTime : "");
     link.append(when);
     setCalendarLink(link,event);
     item.append(link);
