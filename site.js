@@ -6,13 +6,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('#mast'))closeMenu()}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus()}
 });
-const contact=document.querySelector('#contact');
-if(contact)contact.addEventListener('submit',e=>{
- e.preventDefault();
- const data=new FormData(contact);
- const body=data.get('message')+'\n\n'+data.get('first')+' '+data.get('last')+'\n'+data.get('email')+(data.has('news')?'\nPlease add me to the parish news and updates list.':'');
- location.href='mailto:rectorststephenserwin@gmail.com?subject=Parish%20inquiry&body='+encodeURIComponent(body);
-});
 const gallery=document.querySelector('.photos');
 if(gallery){
  let start;
