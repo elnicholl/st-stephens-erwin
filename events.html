@@ -244,6 +244,7 @@
 #calendar .next-service svg{flex:0 0 24px;color:#477591}
 #calendar .next-service-label{display:block;font-size:.84rem;line-height:1.4;font-weight:700}
 #calendar .next-service-date{display:block;font-size:1.05rem;font-weight:700;line-height:1.4}
+ #calendar .next-service-celebrant{display:block;font-size:.92rem;line-height:1.4;margin-top:.2rem;color:var(--parish-navy)}
 #calendar .event-card .event-time {font-weight:700;color:var(--parish-navy)}
 #calendar .upcoming-events {margin-top:clamp(2rem,5vw,3rem)}
 #calendar .events-heading-row > h3 {margin:0;color:var(--parish-navy)}
@@ -302,7 +303,7 @@
 <p class="event-time">Sundays at 11am</p>
 <p>Join us for refreshments and fellowship in the Coffee&nbsp;Room after the service.</p>
 <p>Newcomers are especially&nbsp;welcome.</p>
-<div id="next-sunday-date" class="next-service" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><div><span class="next-service-label">Next service</span><time class="next-service-date"></time></div></div>
+<div id="next-sunday-date" class="next-service" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><div><span class="next-service-label">Next service</span><time class="next-service-date"></time><span class="next-service-celebrant" hidden>Celebrant: <strong></strong></span></div></div>
 </article>
 <article class="event-card">
 <h3>Fun, Faith &amp; Fellowship</h3>
@@ -365,6 +366,12 @@
   const dateLine = document.getElementById("next-sunday-date");
   dateLine.querySelector("time").textContent = label(sunday);
   dateLine.querySelector("time").dateTime = sunday.slice(0,4)+"-"+sunday.slice(4,6)+"-"+sunday.slice(6,8);
+  // Celebrants are keyed to the exact service date; omit the line when no name is confirmed.
+  const sundayCelebrants = {"20261227":"Rev. Franklyn Colebrooke"};
+  const celebrantLine = dateLine.querySelector(".next-service-celebrant");
+  const celebrant = sundayCelebrants[sunday];
+  celebrantLine.querySelector("strong").textContent = celebrant ? celebrant.replace(/(\S+) (\S+)$/, "$1\u00a0$2") : "";
+  celebrantLine.hidden = !celebrant;
   dateLine.hidden = false;
   calendarEvents.push({title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",time:"11am",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
 
