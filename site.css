@@ -56,9 +56,13 @@ footer .networks svg path{fill:#076db6}
 #mast .brand{display:inline-flex;align-items:center;gap:clamp(.55rem,1vw,.9rem);min-width:0;min-height:54px;color:#fff}
 #mast .mast-crest{display:block;flex:none;height:clamp(34px,3.25vw,48px);width:auto}
 #mast .mast-name{display:block;font-family:"ltc-goudy-oldstyle-pro","Goudy Old Style",Georgia,"Times New Roman",serif;font-size:clamp(22.67px,calc(1.85vw + 4.67px),33.67px);font-weight:700;line-height:1.12;-webkit-text-stroke:0}
+#mast .mast-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+#mast .mast-location{display:block;font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:400;line-height:1.2;color:#fff}
 @media(max-width:950px){
   #mast .brand{max-width:calc(88vw - 54px)}
   #mast .mast-name{font-size:clamp(17px,calc(3vw + 2px),25px)}
+  #mast .mast-location{font-size:13px}
+  #mast .mast-text{gap:3px}
 }
 
 /* Keep prose endings readable without forcing a line break at a fixed viewport. */
