@@ -297,3 +297,29 @@ footer .networks svg path{fill:#076db6}
   #page .parish-staff .staff-copy{max-width:none}
   #page .parish-staff .staff-bio{max-inline-size:none}
 }
+
+
+/* On phones and tablets the menu expands in the normal page flow, below
+   the masthead row, so it pushes the hero and other content down. */
+@media(max-width:950px){
+  #mast{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:minmax(84px,auto);
+    grid-auto-rows:auto;
+    height:auto;
+    min-height:84px;
+  }
+  #mast nav{
+    position:static;
+    grid-column:1 / -1;
+    width:100%;
+    align-items:flex-end;
+    padding-inline:0 .75rem;
+  }
+  #mast #primary a:not(.donate){
+    justify-content:flex-end;
+    text-align:right;
+    padding-inline:0;
+  }
+}
