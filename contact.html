@@ -59,6 +59,8 @@
 #page #connect .contact-form-wrap{padding-block:var(--parish-section-space)}
 #page #connect .contact-addresses{margin-block-end:0}
 #page #connect .contact-form-band{background:var(--parish-tan,#f3eee8)}
+#page #connect .contact-form-band h2{color:var(--parish-navy);margin:0 0 clamp(1rem,2vw,1.5rem);line-height:1.15}
+@media(min-width:768px){#page #connect .contact-form-band .contact-form-wrap{box-sizing:border-box;width:min(92%,62rem);max-width:62rem;padding-inline:var(--parish-panel-pad)}}
 </style>
 <div class="contact-form-wrap">
 <div class="contact-addresses">
@@ -68,7 +70,8 @@
 </div>
 <div class="contact-form-band">
 <div class="contact-form-wrap">
-<form id="contact" aria-label="Contact form" action="https://formspree.io/f/mnpvlldl" method="POST">
+<h2 id="contact-form-heading">Send Us a Message</h2>
+<form id="contact" aria-labelledby="contact-form-heading" action="https://formspree.io/f/mnpvlldl" method="POST">
  <input type="hidden" name="subject" value="New message from St. Stephen’s website">
  <fieldset class="contact-preview-fields">
   <div role="group" aria-label="Name">
