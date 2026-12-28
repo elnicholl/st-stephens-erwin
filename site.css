@@ -290,7 +290,7 @@ footer .networks svg path{fill:#076db6}
 
 /* Staff shares the Supply Priests' inner measure, portrait column and gutter. */
 @media(min-width:768px){
-  #page .parish-staff{
+  #page #parish-staff.parish-staff{
     max-width:62rem;
     padding-inline:var(--parish-panel-pad);
   }
