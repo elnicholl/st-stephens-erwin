@@ -171,3 +171,36 @@ footer .networks svg path{fill:#076db6}
   font-weight:600;
   text-decoration:none!important;
 }
+
+/* Mobile editorial order: heading, full section photograph, then copy.
+   Desktop layout and original image treatments remain unchanged. */
+#page .mobile-section-photo,#page .mobile-vestry-photo{display:none!important}
+@media(max-width:767px){
+  #page .mobile-section-photo{display:block!important;width:100%;max-width:100%;height:auto;margin:0 0 1.15rem;object-fit:contain}
+  #page .mobile-section-photo.sunday-service-crop{max-width:none;width:100%;height:auto}
+  #page .mobile-photo-original{display:none!important}
+  #page :is(#who-we-are,#history,#serve-with-us,#formation,#outreach,#liturgy,#music) .fluid-engine{grid-template-rows:auto!important;grid-auto-rows:auto!important;row-gap:0}
+  #page :is(#history,#serve-with-us,#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-text{grid-row:1!important;grid-column:2/10!important;min-width:0}
+  #page #who-we-are .fluid-engine > .mobile-photo-text{grid-row:1!important;grid-column:1!important;min-width:0}
+  #page :is(.worship-visit-wrap,.worship-expect-wrap){grid-template-columns:minmax(0,1fr)}
+  #page .worship-visit-intro{grid-row:1}
+  #page .worship-visit-intro > .mobile-section-photo,#page .worship-expect-copy > .mobile-section-photo{margin-block:0 1.1rem}
+  #page .beliefs-section .beliefs-layout{grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  #page .beliefs-section .beliefs-layout > .beliefs-photo{grid-row:1}
+  #page .beliefs-section .beliefs-layout > div{grid-row:2}
+}
+@media(max-width:880px){
+  #page .mobile-vestry-photo{display:block!important;margin:1rem 0}
+  #page .mobile-vestry-original{display:none!important}
+}
+@media(max-width:480px){
+  #page .contact-address-card > div{display:contents}
+  #page .contact-address-card > div > h2{order:-2;margin:0}
+  #page .contact-address-card > img{order:-1}
+}
+@media(max-width:700px){
+  #calendar .upcoming-events .event-card--photo{padding:clamp(1.15rem,3vw,1.85rem);gap:0}
+  #calendar .event-card--photo .event-copy{display:contents}
+  #calendar .event-card--photo .event-copy > h4{order:-2}
+  #calendar .event-card--photo .event-image{order:-1;margin:0 0 1rem}
+}
