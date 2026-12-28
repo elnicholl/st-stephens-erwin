@@ -275,7 +275,11 @@
 #calendar .event-card--photo img {position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:60% 48%;display:block;transform:scale(1.38);transform-origin:56% 48%}
 
 @media(max-width:700px){
-  #calendar .upcoming-events .event-card--photo{grid-template-columns:minmax(0,1fr)}
+  #calendar .upcoming-events .event-card--photo{grid-template-columns:minmax(0,1fr);padding:1rem;gap:0}
+  #calendar .event-card--photo .event-copy{display:contents}
+  #calendar .event-card--photo .event-copy > h4{order:-2}
+  #calendar .event-card--photo .event-image{order:-1;margin:0 0 1rem}
+  #calendar .upcoming-events .event-card--photo h4 img.event-heading-logo{width:min(100%,240px)}
   #calendar .event-card--photo .event-image{aspect-ratio:16/9;min-height:0}
 }
 #calendar .event-card--christmas-eve .event-copy {align-self:center}
