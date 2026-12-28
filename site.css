@@ -204,3 +204,28 @@ footer .networks svg path{fill:#076db6}
   #calendar .event-card--photo .event-copy > h4{order:-2}
   #calendar .event-card--photo .event-image{order:-1;margin:0 0 1rem}
 }
+
+/* Desktop reading measure: ragged-right copy with breathing room beside photos.
+   The single-column phone layout keeps its existing measure. */
+@media(min-width:768px){
+  #page .mobile-photo-text .sqs-html-content{
+    box-sizing:border-box;
+    max-inline-size:64ch;
+    margin-inline-end:auto;
+    text-align:left;
+  }
+  #page :is(#who-we-are,#formation,#outreach,#liturgy,#music) .mobile-photo-text .sqs-html-content{
+    padding-inline-end:clamp(.5rem,1.5vw,1.4rem);
+  }
+  #page :is(#history,#serve-with-us) .mobile-photo-text .sqs-html-content{
+    padding-inline-start:clamp(.5rem,2vw,1.75rem);
+  }
+  #page .worship-expect-wrap,#page .beliefs-section .beliefs-layout{
+    column-gap:clamp(2rem,5vw,4.4rem);
+  }
+  #page :is(.worship-expect-copy,.beliefs-intro,.supply-priest-profile) p,
+  #page .parish-staff .staff-bio{
+    max-inline-size:64ch;
+    text-align:left;
+  }
+}
