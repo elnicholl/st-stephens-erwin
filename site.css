@@ -200,33 +200,59 @@ footer .networks svg path{fill:#076db6}
   #calendar .event-card--photo .event-image{order:-1;margin:0 0 1rem}
 }
 
-/* Desktop reading measure: ragged-right copy with breathing room beside photos.
-   The single-column phone layout keeps its existing measure. */
+/* Shared desktop editorial grid based on the Worship page's outer margins.
+   Text stays ragged right; photos share one column width and one gutter.
+   Phone layout is unchanged. */
+.desktop-grid-photo{display:none}
 @media(min-width:768px){
-  #page .mobile-photo-text .sqs-html-content{
-    box-sizing:border-box;
-    max-inline-size:64ch;
-    margin-inline-end:auto;
-    text-align:left;
+  #page{--parish-content-width:min(92%,1225px);--parish-photo-track:38.7755%;--parish-photo-gutter:clamp(2rem,5.3vw,4.5rem);--parish-panel-pad:clamp(1.25rem,2.5vw,2rem)}
+  #page :is(#who-we-are,#history,#serve-with-us,#formation,#outreach,#liturgy,#music).page-section > .content-wrapper,
+  #page :is(#who-we-are,#history,#serve-with-us,#formation,#outreach,#liturgy,#music).page-section > .content-wrapper > .content{
+    box-sizing:border-box;width:100%;max-width:none;padding-inline:0;
   }
-  #page :is(#who-we-are,#formation,#outreach,#liturgy,#music) .mobile-photo-text .sqs-html-content{
-    padding-inline-end:clamp(.5rem,1.5vw,1.4rem);
+  #page :is(#who-we-are,#history,#serve-with-us,#formation,#outreach,#liturgy,#music) .fluid-engine{
+    box-sizing:border-box;width:var(--parish-content-width);max-width:none;margin-inline:auto;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--parish-photo-track))!important;
+    grid-template-rows:auto!important;grid-auto-rows:auto!important;column-gap:var(--parish-photo-gutter);row-gap:0;align-items:center;
   }
-  #page :is(#history,#serve-with-us) .mobile-photo-text .sqs-html-content{
-    padding-inline-start:clamp(.5rem,2vw,1.75rem);
+  #page :is(#history,#serve-with-us) .fluid-engine{grid-template-columns:minmax(0,var(--parish-photo-track)) minmax(0,1fr)!important}
+  #page :is(#who-we-are,#history,#serve-with-us,#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-text{
+    grid-area:1/1/2/2!important;min-width:0;
   }
-  /* Rebalance the original 24-column layouts so the shorter text does not
-     leave an oversized empty strip before a right-hand photo. */
-  #page :is(#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-text{grid-column:2/15}
-  #page :is(#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-original{grid-column:16/26}
-  #page .worship-expect-wrap,#page .beliefs-section .beliefs-layout{
-    column-gap:clamp(2rem,5vw,4.4rem);
+  #page :is(#who-we-are,#history,#serve-with-us,#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-original{
+    grid-area:1/2/2/3!important;min-width:0;align-self:center;aspect-ratio:auto;
   }
-  #page :is(.worship-expect-copy,.beliefs-intro,.supply-priest-profile) p,
-  #page .parish-staff .staff-bio{
-    max-inline-size:64ch;
-    text-align:left;
+  #page :is(#history,#serve-with-us) .fluid-engine > .mobile-photo-text{grid-area:1/2/2/3!important}
+  #page :is(#history,#serve-with-us) .fluid-engine > .mobile-photo-original{grid-area:1/1/2/2!important}
+  #page .mobile-photo-text .sqs-html-content{box-sizing:border-box;max-inline-size:none;margin-inline:0;padding-inline:0;text-align:left}
+  #page .fluid-engine > .mobile-photo-original:has(>img:is(.desktop-grid-photo,.phone-flow-photo)) > .sqs-block{display:none!important}
+  #page .fluid-engine > .mobile-photo-original > img:is(.desktop-grid-photo,.phone-flow-photo){
+    display:block!important;position:static;width:100%!important;max-width:100%;height:auto!important;margin:0;object-fit:contain;
   }
+  #page :is(.worship-visit-wrap,.worship-expect-wrap,.beliefs-section .beliefs-wrap,.parish-leadership .lead-wrap,.parish-staff,.give-options-wrap,#connect .contact-form-wrap){
+    box-sizing:border-box;width:var(--parish-content-width);max-width:none;margin-inline:auto;
+  }
+  #page :is(.worship-expect-wrap,.beliefs-section .beliefs-layout,.give-top){
+    grid-template-columns:minmax(0,1fr) minmax(0,var(--parish-photo-track));column-gap:var(--parish-photo-gutter);
+  }
+  #page :is(.worship-visit-wrap,#wednesday-fellowship .worship-visit-wrap){
+    grid-template-columns:minmax(0,var(--parish-photo-track)) minmax(0,1fr);column-gap:var(--parish-photo-gutter);
+  }
+  #page .give-offering-photo{max-width:100%}
+  #page #calendar{padding-inline:0}
+  #page #calendar .events-wrap{box-sizing:border-box;width:var(--parish-content-width);max-width:none;margin-inline:auto}
+  #page :is(.worship-expect-copy,.beliefs-intro,.supply-priest-profile) p{text-align:left;max-inline-size:none}
+  #page .parish-staff .staff-bio{max-inline-size:64ch;text-align:left}
+  /* Both inset panels share the same outer measure and equal inner margins. */
+  #page .beliefs-section .beliefs-foundations,
+  #page .parish-leadership .lead-visiting{box-sizing:border-box;width:100%;max-width:62rem;margin-inline:auto}
+  #page .beliefs-section .belief-card{padding:var(--parish-panel-pad);padding-inline-start:calc(var(--parish-panel-pad) - 3px);column-gap:1.5rem}
+  #page .parish-leadership .lead-visiting{padding:var(--parish-panel-pad)}
+  #page .lead-visiting .supply-priest-profile > div{min-width:0}
+  #page .lead-visiting .supply-priest-profile p{max-width:none;max-inline-size:none}
+  #page :is(.lead-warden,.contact-address-card){padding-inline:calc(var(--parish-panel-pad) - 3px) var(--parish-panel-pad)}
+  #page .worship-stream-guide{padding-inline:calc(var(--parish-panel-pad) - 2px) var(--parish-panel-pad)}
+  #page #calendar .upcoming-events .event-card--text{padding-inline:var(--parish-panel-pad)}
 }
 
 /* Keep the section heading (and a service location, when present) visually
