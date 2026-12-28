@@ -323,3 +323,30 @@ footer .networks svg path{fill:#076db6}
     padding-inline:0;
   }
 }
+
+
+/* Subtle Episcopal shield watermark in the open mobile menu.
+   Reuse the actual crest already embedded in the masthead. */
+@media(max-width:950px){
+  #mast #primary{position:relative;inset:auto}
+  #mast #primary::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:clamp(6px,4.8vw,32px);
+    width:clamp(84px,36vw,160px);
+    aspect-ratio:413 / 517;
+    transform:translateY(-50%);
+    background-image:url("photo18.png");
+    background-repeat:no-repeat;
+    background-size:371.9128% auto;
+    background-position:50.0445% 8.1633%;
+    filter:grayscale(1);
+    opacity:.16;
+    pointer-events:none;
+  }
+  #mast #primary a{position:relative;z-index:1}
+}
+@media(max-width:950px) and (max-height:360px){
+  #mast #primary::before{display:none}
+}
