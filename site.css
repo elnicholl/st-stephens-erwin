@@ -233,3 +233,15 @@ footer .networks svg path{fill:#076db6}
     text-align:left;
   }
 }
+
+/* Keep the section heading (and a service location, when present) visually
+   attached to the photograph in the single-column mobile layout. */
+@media(max-width:767px){
+ #page :is(.mobile-photo-text .sqs-html-content,.worship-visit-intro,.worship-expect-copy) h2:has(+ .mobile-section-photo){margin-block-end:.65rem!important}
+ #page .beliefs-section #beliefs-heading{margin-block-end:.65rem!important}
+ #page .worship-visit-intro h2:has(+ .worship-address){margin-block-end:.3rem!important}
+ #page .worship-visit-intro .worship-address:has(+ .mobile-section-photo){margin-block-end:.65rem!important}
+}
+@media(max-width:880px){
+ #page .mobile-vestry-photo{margin-block-start:.65rem}
+}
