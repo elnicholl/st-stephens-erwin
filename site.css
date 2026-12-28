@@ -220,6 +220,10 @@ footer .networks svg path{fill:#076db6}
   #page :is(#history,#serve-with-us) .mobile-photo-text .sqs-html-content{
     padding-inline-start:clamp(.5rem,2vw,1.75rem);
   }
+  /* Rebalance the original 24-column layouts so the shorter text does not
+     leave an oversized empty strip before a right-hand photo. */
+  #page :is(#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-text{grid-column:2/15}
+  #page :is(#formation,#outreach,#liturgy,#music) .fluid-engine > .mobile-photo-original{grid-column:16/26}
   #page .worship-expect-wrap,#page .beliefs-section .beliefs-layout{
     column-gap:clamp(2rem,5vw,4.4rem);
   }
