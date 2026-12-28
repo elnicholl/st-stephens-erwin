@@ -266,3 +266,34 @@ footer .networks svg path{fill:#076db6}
 @media(max-width:880px){
  #page .mobile-vestry-photo{margin-block-start:.65rem}
 }
+
+/* Let full-width background changes separate the major sections instead of
+   continuous blue rules. Keep the localized panel and profile separators. */
+:root{--parish-tan:#f3eee8}
+#page :is(#formation,#liturgy,#history,#leadership){
+  background-color:var(--parish-tan)!important;
+}
+#page :is(#formation,#liturgy,#history) > .section-border,
+#page :is(#formation,#liturgy,#history) > .section-border > .section-background{
+  background-color:var(--parish-tan)!important;
+}
+#page :is(#who-we-are,#serve-with-us,#formation,#liturgy) > .section-border{
+  clip-path:none!important;
+}
+#page :is(#who-we-are,#serve-with-us,#formation,#liturgy) > .section-divider-display,
+#page :is(.parish-staff-divider,.worship-liturgy-divider){
+  display:none!important;
+}
+#page .parish-leadership .lead-parish-roles{border-top:0}
+#page .worship-expect{background-color:var(--parish-tan)}
+#page #calendar{--events-cream:var(--parish-tan)}
+
+/* Staff shares the Supply Priests' inner measure, portrait column and gutter. */
+@media(min-width:768px){
+  #page .parish-staff{
+    max-width:62rem;
+    padding-inline:var(--parish-panel-pad);
+  }
+  #page .parish-staff .staff-copy{max-width:none}
+  #page .parish-staff .staff-bio{max-inline-size:none}
+}
