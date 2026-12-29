@@ -242,6 +242,8 @@
 #calendar .weekly-events .event-card p:last-child {margin-top:auto;padding-top:.3rem}
 #calendar .next-service{margin-top:auto;padding-top:.9rem;border-top:1px solid #b7c9d4;display:flex;align-items:center;gap:.65rem;color:var(--parish-navy)}
 #calendar .next-service svg{flex:0 0 24px;color:#477591}
+#calendar .next-service > div{min-width:0}
+@media(min-width:651px){#calendar .next-service{min-height:4.15rem}#calendar .next-service > div{align-self:flex-start}}
 #calendar .next-service-label{display:block;font-size:.84rem;line-height:1.4;font-weight:700}
 #calendar .next-service-date{display:block;font-size:1.05rem;font-weight:700;line-height:1.4}
  #calendar .next-service-celebrant{display:block;font-size:.92rem;line-height:1.4;margin-top:.2rem;color:var(--parish-navy)}
@@ -314,8 +316,8 @@
 <p><strong>Let the Children Come meets at&nbsp;6pm</strong></p>
 <p class="event-time">Wednesdays · Upstairs Parish&nbsp;Hall</p>
 <p><strong>Let the Children Come</strong> brings children and adults together for a meal, prayer, and time to get to know one another. All ages are&nbsp;welcome.</p>
-<p id="next-wednesday-date">Check back for the next&nbsp;gathering.</p>
 <p>Check this page and follow us on <a class="parish-inline-link" href="https://www.facebook.com/profile.php?id=100072022710028">Facebook</a> for other parish events as they’re&nbsp;announced.</p>
+<div id="next-wednesday-date" class="next-service"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><div><span class="next-service-label">Next gathering</span><time class="next-service-date" hidden></time><span class="next-service-date next-service-pending">Date to be announced</span></div></div>
 </article>
 </div>
 <div class="upcoming-events" id="upcoming-events" hidden>
@@ -384,8 +386,14 @@
   const remainingWednesdays = wednesdayDates.filter(date => date+"T180000" > nowKey).sort();
   const wednesday = remainingWednesdays[0];
   const wedDate = document.getElementById("next-wednesday-date");
-  wedDate.textContent = wednesday ? "Next gathering: "+label(wednesday) : "Check back for the next gathering.";
-  wedDate.hidden = false;
+  const wedTime = wedDate.querySelector("time");
+  const wedPending = wedDate.querySelector(".next-service-pending");
+  if (wednesday) {
+    wedTime.textContent = label(wednesday);
+    wedTime.dateTime = wednesday.slice(0,4)+"-"+wednesday.slice(4,6)+"-"+wednesday.slice(6,8);
+  }
+  wedTime.hidden = !wednesday;
+  wedPending.hidden = Boolean(wednesday);
   for (const date of remainingWednesdays) {
     calendarEvents.push({title:"Let the Children Come at St. Stephen’s",date,start:"180000",end:"193000",time:"6pm",location:"Upstairs Parish Hall, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
   }
