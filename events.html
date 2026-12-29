@@ -314,7 +314,7 @@
 <p><strong>Let the Children Come meets at&nbsp;6pm</strong></p>
 <p class="event-time">Wednesdays · Upstairs Parish&nbsp;Hall</p>
 <p><strong>Let the Children Come</strong> brings children and adults together for a meal, prayer, and time to get to know one another. All ages are&nbsp;welcome.</p>
-<p id="next-wednesday-date"><strong style="color:var(--events-red)">On a holiday break.</strong> January restart date to be&nbsp;announced.</p>
+<p id="next-wednesday-date">Check back for the next&nbsp;gathering.</p>
 <p>Check this page and follow us on <a class="parish-inline-link" href="https://www.facebook.com/profile.php?id=100072022710028">Facebook</a> for other parish events as they’re&nbsp;announced.</p>
 </article>
 </div>
@@ -324,7 +324,7 @@
 <details class="calendar-picker" id="calendar-picker" hidden>
 <summary>Add to Google Calendar</summary>
 <div class="calendar-picker-panel">
-<p id="wednesday-calendar-status" hidden><strong>Wednesday Fellowship:</strong> The January restart date hasn’t been announced yet. You’ll be able to save the next gathering here once it’s&nbsp;confirmed.</p>
+<p id="wednesday-calendar-status" hidden><strong>Wednesday Fellowship:</strong> The next gathering date hasn’t been announced yet. You’ll be able to save it here once it’s&nbsp;confirmed.</p>
 <p>Choose an event to save. Google Calendar opens in a new&nbsp;tab.</p>
 <ul id="calendar-picker-list"></ul>
 </div>
@@ -371,7 +371,7 @@
   dateLine.querySelector("time").textContent = label(sunday);
   dateLine.querySelector("time").dateTime = sunday.slice(0,4)+"-"+sunday.slice(4,6)+"-"+sunday.slice(6,8);
   // Celebrants are keyed to the exact service date; omit the line when no name is confirmed.
-  const sundayCelebrants = {"20261227":"Rev. Franklyn Colebrooke"};
+  const sundayCelebrants = {"20261227":"Rev. Franklyn Colebrooke","20270103":"Rev. Adele Hatfield","20270110":"Rev. Dr. Cathy Deats","20270117":"Rev. Ann Horton Burts","20270124":"Rev. Schreiner","20270131":"Rev. Dr. John Gibson"};
   const celebrantLine = dateLine.querySelector(".next-service-celebrant");
   const celebrant = sundayCelebrants[sunday];
   celebrantLine.querySelector("strong").textContent = celebrant ? celebrant.replace(/(\S+) (\S+)$/, "$1\u00a0$2") : "";
@@ -379,17 +379,15 @@
   dateLine.hidden = false;
   calendarEvents.push({title:"Sunday Worship at St. Stephen’s",date:sunday,start:"110000",end:"120000",time:"11am",location:"St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
 
-  // Set this to the confirmed first Wednesday (YYYYMMDD) to resume calendar links.
-  const wednesdayRestart = null;
-  if(wednesdayRestart) {
-    const wed = asDate(today);
-    const daysToWed = (3-wed.getUTCDay()+7)%7;
-    wed.setUTCDate(wed.getUTCDate()+(daysToWed===0 && Number(t.hour)>=18 ? 7 : daysToWed));
-    const wednesday = [wed.toISOString().slice(0,10).replace(/-/g,""),wednesdayRestart].sort().pop();
-    const wedDate = document.getElementById("next-wednesday-date");
-    wedDate.textContent = "Next gathering: "+label(wednesday);
-    wedDate.hidden = false;
-    calendarEvents.push({title:"Let the Children Come at St. Stephen’s",date:wednesday,start:"180000",end:"193000",time:"6pm",location:"Upstairs Parish Hall, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
+  // List only confirmed gathering dates (YYYYMMDD); do not assume a weekly recurrence.
+  const wednesdayDates = ["20270106","20270113"];
+  const remainingWednesdays = wednesdayDates.filter(date => date+"T180000" > nowKey).sort();
+  const wednesday = remainingWednesdays[0];
+  const wedDate = document.getElementById("next-wednesday-date");
+  wedDate.textContent = wednesday ? "Next gathering: "+label(wednesday) : "Check back for the next gathering.";
+  wedDate.hidden = false;
+  for (const date of remainingWednesdays) {
+    calendarEvents.push({title:"Let the Children Come at St. Stephen’s",date,start:"180000",end:"193000",time:"6pm",location:"Upstairs Parish Hall, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"});
   }
 
   // Add only confirmed events, using local dates YYYYMMDD and times HHMMSS.
@@ -398,6 +396,7 @@
     {"title":"Christmas Decorating","date":"20261222","start":"140000","time":"2pm","location":"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin","details":"Everyone is welcome to help decorate the church with live greenery. Bring spruce, pine, or red berries if you have some. Pyracantha berries work especially well."},
     {title:"Christmas Eve Service",date:"20261224",start:"170000",time:"5pm",location:"St. Stephen’s Episcopal Church · 201 Denim Drive, Erwin",details:"After the service, join us in the Library of the Parish\u00a0House for cider, hot cocoa, and Christmas cookies.",image:"christmas-eve-candlelit-sanctuary.svg",imageWidth:960,imageHeight:720,alt:"Lit candles and Christmas wreaths in the St. Stephen’s sanctuary"},
     {"title":"Bake & Pray","date":"20270116","showYear":true,"start":"090000","end":"120000","time":"9am–noon","timeSeparator":" | ","location":"Parish Hall","signUp":"Sign up is required. Register online or on the bulletin board by January 9.","registrationUrl":"https://forms.gle/9uQQ3yJ4kTiHXnkU7","calendarDetails":"Online registration: https://forms.gle/9uQQ3yJ4kTiHXnkU7","image":"bake-and-pray-book-display.png","imageWidth":982,"imageHeight":988,"alt":"Copies of Bake & Pray by Kendall Vanderslice on display","cardStyle":"event-card--bake-and-pray","details":"Connect with God with your hands in dough. During Bake & Pray, you'll learn the practical steps of baking bread. At the same time, you'll learn the role of bread in the narrative arc of Scripture, the importance of bread in Christian tradition, and how to approach your time baking as a time of prayer.","imageUrl":"https://www.bakeandpray.com/","headingImage":"bake-and-pray-official-logo.png"},
+    {title:"Vestry Meeting",date:"20270117",showYear:true,start:"140000",time:"2pm"},
     {"title":"Annual Parish Meeting","date":"20270117","showYear":true,"time":"Directly after the 11:00 service","timeSeparator":" | ","location":"Church\u00a0Sanctuary","details":"All parish members are encouraged to attend.","start":"120000","calendarTime":"12pm (approximately)","calendarDetails":"Directly after the 11:00 service, expected around noon.","calendarLocation":"Church Sanctuary, St. Stephen’s Episcopal Church, 201 Denim Drive, Erwin, NC 28339"}
   ];
   // Design-only comparison. This sample is omitted from the regular events page and calendar.
@@ -558,7 +557,7 @@
   picker.hidden=!pickerList.children.length;
   document.getElementById("upcoming-events").hidden=!list.children.length && picker.hidden;
   if(new URLSearchParams(window.location.search).get("calendar")==="wednesday"){
-    document.getElementById("wednesday-calendar-status").hidden=Boolean(wednesdayRestart);
+    document.getElementById("wednesday-calendar-status").hidden=Boolean(wednesday);
     picker.open=!picker.hidden;
   }
   picker.addEventListener("keydown",event=>{
